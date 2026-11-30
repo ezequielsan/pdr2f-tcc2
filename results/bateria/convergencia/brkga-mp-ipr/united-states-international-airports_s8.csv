@@ -1,0 +1,9 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+united-states-international-airports,brkga-mp-ipr,8,improvement,1,0.1034,70
+united-states-international-airports,brkga-mp-ipr,8,improvement,2,0.1760,69
+united-states-international-airports,brkga-mp-ipr,8,improvement,4,0.2990,67
+united-states-international-airports,brkga-mp-ipr,8,improvement,5,0.3731,65
+united-states-international-airports,brkga-mp-ipr,8,improvement,9,0.6535,64
+united-states-international-airports,brkga-mp-ipr,8,improvement,12,0.8668,63
+united-states-international-airports,brkga-mp-ipr,8,improvement,15,1.0579,62
+united-states-international-airports,brkga-mp-ipr,8,end,6024,460.4941,62

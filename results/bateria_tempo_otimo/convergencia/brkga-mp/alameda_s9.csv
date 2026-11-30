@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+alameda,brkga-mp,9,improvement,1,0.0068,17
+alameda,brkga-mp,9,end,1,0.0068,17

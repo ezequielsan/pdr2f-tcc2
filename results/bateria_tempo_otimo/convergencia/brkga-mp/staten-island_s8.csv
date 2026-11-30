@@ -1,0 +1,4 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+staten-island,brkga-mp,8,improvement,1,0.0139,27
+staten-island,brkga-mp,8,improvement,4,0.0315,26
+staten-island,brkga-mp,8,end,4,0.0315,26

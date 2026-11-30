@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+oman,brkga-mp,7,improvement,1,0.0061,5
+oman,brkga-mp,7,end,1,0.0061,5

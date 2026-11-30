@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+hungary,brkga-mp,6,improvement,1,0.0060,11
+hungary,brkga-mp,6,end,1,0.0060,11

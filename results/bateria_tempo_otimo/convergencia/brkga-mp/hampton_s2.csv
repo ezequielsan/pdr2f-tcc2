@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+hampton,brkga-mp,2,improvement,1,0.0063,7
+hampton,brkga-mp,2,end,1,0.0063,7

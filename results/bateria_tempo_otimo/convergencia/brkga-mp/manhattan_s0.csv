@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+manhattan,brkga-mp,0,improvement,1,0.0095,22
+manhattan,brkga-mp,0,end,1,0.0095,22

@@ -1,0 +1,5 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+james-city-county,brkga-mp,9,improvement,1,0.0576,148
+james-city-county,brkga-mp,9,improvement,2,0.0840,147
+james-city-county,brkga-mp,9,improvement,3,0.1119,144
+james-city-county,brkga-mp,9,end,21451,600.0035,144

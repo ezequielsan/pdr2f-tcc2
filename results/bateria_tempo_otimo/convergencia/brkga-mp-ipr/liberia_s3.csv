@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+liberia,brkga-mp-ipr,3,improvement,1,0.0160,8
+liberia,brkga-mp-ipr,3,end,1,0.0160,8

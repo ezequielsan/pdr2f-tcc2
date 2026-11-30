@@ -1,0 +1,8 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+toronto,brkga-mp-ipr,2,improvement,1,0.1414,69
+toronto,brkga-mp-ipr,2,improvement,2,0.2339,66
+toronto,brkga-mp-ipr,2,improvement,4,0.4139,65
+toronto,brkga-mp-ipr,2,improvement,9,0.7632,64
+toronto,brkga-mp-ipr,2,improvement,11,0.9023,63
+toronto,brkga-mp-ipr,2,improvement,15,1.2063,62
+toronto,brkga-mp-ipr,2,end,6024,497.8873,62

@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+raleigh,brkga-mp-ipr,0,improvement,1,0.0177,9
+raleigh,brkga-mp-ipr,0,end,1,0.0177,9

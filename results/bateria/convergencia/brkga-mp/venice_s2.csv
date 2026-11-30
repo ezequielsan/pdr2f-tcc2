@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+venice,brkga-mp,2,improvement,1,0.0049,7
+venice,brkga-mp,2,end,1,0.0049,7

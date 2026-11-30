@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+quebec,brkga-mp,2,improvement,1,0.0091,10
+quebec,brkga-mp,2,end,89,0.4786,10

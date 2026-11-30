@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+utrecht,brkga-mp,0,improvement,1,0.0085,6
+utrecht,brkga-mp,0,end,1,0.0085,6

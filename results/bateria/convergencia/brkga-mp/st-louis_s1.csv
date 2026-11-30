@@ -1,0 +1,7 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+st-louis,brkga-mp,1,improvement,1,0.0275,41
+st-louis,brkga-mp,1,improvement,4,0.0642,40
+st-louis,brkga-mp,1,improvement,7,0.1010,39
+st-louis,brkga-mp,1,improvement,8,0.1121,38
+st-louis,brkga-mp,1,improvement,19,0.2494,37
+st-louis,brkga-mp,1,end,19,0.2494,37

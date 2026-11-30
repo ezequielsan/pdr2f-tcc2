@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+akron,brkga-mp,6,improvement,1,0.0085,11
+akron,brkga-mp,6,end,1,0.0085,11

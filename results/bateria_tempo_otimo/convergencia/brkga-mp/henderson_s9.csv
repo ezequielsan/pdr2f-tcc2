@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+henderson,brkga-mp,9,improvement,1,0.0077,15
+henderson,brkga-mp,9,end,116862,600.0031,15

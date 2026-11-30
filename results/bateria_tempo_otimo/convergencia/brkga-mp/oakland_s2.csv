@@ -1,0 +1,8 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+oakland,brkga-mp,2,improvement,1,0.0257,69
+oakland,brkga-mp,2,improvement,8,0.1068,67
+oakland,brkga-mp,2,improvement,10,0.1334,66
+oakland,brkga-mp,2,improvement,14,0.1800,64
+oakland,brkga-mp,2,improvement,27,0.3310,63
+oakland,brkga-mp,2,improvement,32,0.3910,62
+oakland,brkga-mp,2,end,47223,600.0014,62

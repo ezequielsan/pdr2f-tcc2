@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+williamsburg,brkga-mp,2,improvement,1,0.0133,26
+williamsburg,brkga-mp,2,end,1,0.0133,26

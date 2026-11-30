@@ -1,0 +1,8 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+st-petersburg,brkga-mp,2,improvement,1,0.0219,61
+st-petersburg,brkga-mp,2,improvement,2,0.0309,59
+st-petersburg,brkga-mp,2,improvement,7,0.0764,58
+st-petersburg,brkga-mp,2,improvement,14,0.1396,57
+st-petersburg,brkga-mp,2,improvement,22,0.2116,56
+st-petersburg,brkga-mp,2,improvement,35,0.3276,55
+st-petersburg,brkga-mp,2,end,35,0.3276,55

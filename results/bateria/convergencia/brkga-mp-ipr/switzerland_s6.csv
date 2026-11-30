@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+switzerland,brkga-mp-ipr,6,improvement,1,0.0244,12
+switzerland,brkga-mp-ipr,6,end,1,0.0244,12

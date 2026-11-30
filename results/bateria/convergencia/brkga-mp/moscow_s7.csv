@@ -1,0 +1,9 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+moscow,brkga-mp,7,improvement,1,0.0455,68
+moscow,brkga-mp,7,improvement,4,0.0955,67
+moscow,brkga-mp,7,improvement,6,0.1307,66
+moscow,brkga-mp,7,improvement,9,0.1966,65
+moscow,brkga-mp,7,improvement,18,0.3897,64
+moscow,brkga-mp,7,improvement,23,0.4924,62
+moscow,brkga-mp,7,improvement,31,0.6547,61
+moscow,brkga-mp,7,end,26595,600.0190,61

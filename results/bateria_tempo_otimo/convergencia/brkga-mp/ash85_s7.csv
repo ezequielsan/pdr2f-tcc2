@@ -1,0 +1,6 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+ash85,brkga-mp,7,improvement,1,0.0186,45
+ash85,brkga-mp,7,improvement,5,0.0512,44
+ash85,brkga-mp,7,improvement,11,0.0979,43
+ash85,brkga-mp,7,improvement,16,0.1398,42
+ash85,brkga-mp,7,end,70445,600.0061,42

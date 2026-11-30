@@ -171,17 +171,6 @@ if [ "$nucleos" != "?" ] && [ "$nucleos" -lt 4 ]; then
     aviso "com menos de 4 nucleos as baterias de experimento vao demorar bastante"
 fi
 
-case "$RAIZ" in
-    /mnt/[a-z]/*)
-        aviso "o repositorio esta' em $RAIZ, isto e', no disco do Windows."
-        aviso "  Ler arquivos grandes por /mnt/c passa pelo drvfs e e' mais lento."
-        aviso "  Nao afeta os resultados: a instancia e' lida ANTES do relogio do"
-        aviso "  BRKGA comecar. So' a duracao total da bateria aumenta um pouco."
-        ;;
-    *)
-        ok "o repositorio esta' no sistema de arquivos do Linux"
-        ;;
-esac
 
 ###############################################################################
 echo ""

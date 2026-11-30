@@ -1,0 +1,9 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+bcspwr03,brkga-mp,0,improvement,1,0.0226,82
+bcspwr03,brkga-mp,0,improvement,4,0.0521,80
+bcspwr03,brkga-mp,0,improvement,5,0.0619,79
+bcspwr03,brkga-mp,0,improvement,9,0.1035,78
+bcspwr03,brkga-mp,0,improvement,14,0.1526,77
+bcspwr03,brkga-mp,0,improvement,16,0.1726,75
+bcspwr03,brkga-mp,0,improvement,26,0.2715,74
+bcspwr03,brkga-mp,0,end,26,0.2715,74

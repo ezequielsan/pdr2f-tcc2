@@ -1,0 +1,6 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+italy-provinces,brkga-mp,5,improvement,1,0.0235,63
+italy-provinces,brkga-mp,5,improvement,5,0.0602,62
+italy-provinces,brkga-mp,5,improvement,15,0.1516,61
+italy-provinces,brkga-mp,5,improvement,24,0.2335,60
+italy-provinces,brkga-mp,5,end,24,0.2335,60

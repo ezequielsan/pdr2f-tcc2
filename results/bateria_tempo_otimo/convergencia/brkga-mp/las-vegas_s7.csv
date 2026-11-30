@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+las-vegas,brkga-mp,7,improvement,1,0.0070,17
+las-vegas,brkga-mp,7,end,1,0.0070,17

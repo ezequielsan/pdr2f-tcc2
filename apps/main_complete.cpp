@@ -245,13 +245,15 @@ int main(int argc, char* argv[]) try {
     }
 
     // RELOGIO: o tempo de cada execucao e' medido no relogio de PAREDE
-    // (system_clock), que na WSL acompanha o relogio do Windows, isto e', o
-    // tempo real. O monotono (steady_clock) NAO serve: sob carga prolongada
-    // ele atrasa ~10% em relacao ao tempo real (no piloto, 1860 s reais
-    // apareciam como ~1700 s), e o limite de 600 s viraria ~660 s reais.
+    // (system_clock), que acompanha o tempo real (conferido pelos horarios
+    // de modificacao dos arquivos). O monotono (steady_clock) NAO serve: sob
+    // carga prolongada ele atrasa ~10% em relacao ao tempo real (no piloto,
+    // 1860 s reais apareciam como ~1700 s), e o limite de 600 s viraria
+    // ~660 s reais.
     //
-    // O relogio de parede, porem, SALTA: na WSL do notebook ele recua ~30 s e
-    // volta 0,2 s depois, a cada ~24 s (scripts/diagnostico_relogio.py). Duas
+    // O relogio de parede, porem, SALTA: na maquina dos experimentos ele
+    // recua ~30 s e volta 0,2 s depois, a cada ~24 s
+    // (scripts/diagnostico_relogio.py). Duas
     // protecoes (ver "Criterios de parada" abaixo):
     //   1. o instante inicial e' estimado por varias amostras ao longo de
     //      0,5 s, ficando com a MAIOR (os saltos sao sempre para tras);
@@ -324,7 +326,7 @@ int main(int argc, char* argv[]) try {
     ////////////////////////////////////////////////////////////////////////////
 
     // Instante inicial no relogio de parede; estimado logo antes do run()
-    // por start_clock(), robusto aos saltos para tras da WSL.
+    // por start_clock(), robusto aos saltos para tras do relogio.
     using WallClock = std::chrono::system_clock;
     using SteadyClock = std::chrono::steady_clock;
     const auto to_seconds = [](auto d) {

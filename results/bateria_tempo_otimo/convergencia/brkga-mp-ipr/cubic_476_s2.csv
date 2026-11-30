@@ -1,0 +1,12 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+cubic_476,brkga-mp-ipr,2,improvement,1,0.1902,359
+cubic_476,brkga-mp-ipr,2,improvement,4,0.5171,357
+cubic_476,brkga-mp-ipr,2,improvement,23,6.2291,355
+cubic_476,brkga-mp-ipr,2,improvement,62,10.5977,354
+cubic_476,brkga-mp-ipr,2,improvement,127,19.1008,338
+cubic_476,brkga-mp-ipr,2,improvement,192,27.4079,337
+cubic_476,brkga-mp-ipr,2,improvement,382,52.1287,336
+cubic_476,brkga-mp-ipr,2,improvement,439,58.1825,335
+cubic_476,brkga-mp-ipr,2,improvement,1295,168.5641,334
+cubic_476,brkga-mp-ipr,2,improvement,1332,172.3576,333
+cubic_476,brkga-mp-ipr,2,end,4753,600.0163,333

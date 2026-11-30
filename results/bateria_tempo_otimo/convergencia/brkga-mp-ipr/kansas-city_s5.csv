@@ -1,0 +1,10 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+kansas-city,brkga-mp-ipr,5,improvement,1,0.0631,81
+kansas-city,brkga-mp-ipr,5,improvement,2,0.1020,78
+kansas-city,brkga-mp-ipr,5,improvement,5,0.2129,77
+kansas-city,brkga-mp-ipr,5,improvement,9,0.3675,76
+kansas-city,brkga-mp-ipr,5,improvement,11,0.4454,75
+kansas-city,brkga-mp-ipr,5,improvement,13,0.5217,74
+kansas-city,brkga-mp-ipr,5,improvement,15,0.5921,73
+kansas-city,brkga-mp-ipr,5,improvement,21,0.8160,72
+kansas-city,brkga-mp-ipr,5,end,15307,600.0328,72

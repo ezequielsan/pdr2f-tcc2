@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+lexington,brkga-mp-ipr,9,improvement,1,0.0231,22
+lexington,brkga-mp-ipr,9,end,1,0.0231,22

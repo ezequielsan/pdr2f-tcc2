@@ -1,0 +1,5 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+saskatoon,brkga-mp-ipr,9,improvement,1,0.0312,30
+saskatoon,brkga-mp-ipr,9,improvement,2,0.0504,29
+saskatoon,brkga-mp-ipr,9,improvement,4,0.0879,28
+saskatoon,brkga-mp-ipr,9,end,4,0.0879,28

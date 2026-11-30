@@ -1,0 +1,15 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+lshp_265,brkga-mp-ipr,4,improvement,1,0.1055,140
+lshp_265,brkga-mp-ipr,4,improvement,4,0.2870,139
+lshp_265,brkga-mp-ipr,4,improvement,10,0.6602,138
+lshp_265,brkga-mp-ipr,4,improvement,24,1.5267,137
+lshp_265,brkga-mp-ipr,4,improvement,58,3.6358,136
+lshp_265,brkga-mp-ipr,4,improvement,77,4.7960,135
+lshp_265,brkga-mp-ipr,4,improvement,122,7.5377,134
+lshp_265,brkga-mp-ipr,4,improvement,126,7.7770,133
+lshp_265,brkga-mp-ipr,4,improvement,138,8.4967,132
+lshp_265,brkga-mp-ipr,4,improvement,144,8.8530,131
+lshp_265,brkga-mp-ipr,4,improvement,147,9.0305,130
+lshp_265,brkga-mp-ipr,4,improvement,151,9.2693,129
+lshp_265,brkga-mp-ipr,4,improvement,7582,499.4455,128
+lshp_265,brkga-mp-ipr,4,end,9129,600.0491,128

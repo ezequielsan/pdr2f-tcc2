@@ -1,0 +1,4 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+cincinnati,brkga-mp-ipr,0,improvement,1,0.0339,26
+cincinnati,brkga-mp-ipr,0,improvement,2,0.0562,25
+cincinnati,brkga-mp-ipr,0,end,2,0.0562,25

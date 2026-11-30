@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+oceania,brkga-mp,0,improvement,1,0.0084,24
+oceania,brkga-mp,0,end,1,0.0084,24

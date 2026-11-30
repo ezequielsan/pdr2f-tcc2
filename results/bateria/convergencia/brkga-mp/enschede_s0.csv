@@ -1,0 +1,4 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+enschede,brkga-mp,0,improvement,1,0.0188,32
+enschede,brkga-mp,0,improvement,3,0.0355,30
+enschede,brkga-mp,0,end,89,0.9167,30

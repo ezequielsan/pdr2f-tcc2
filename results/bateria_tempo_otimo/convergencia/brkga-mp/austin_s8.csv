@@ -1,0 +1,5 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+austin,brkga-mp,8,improvement,1,0.0158,37
+austin,brkga-mp,8,improvement,2,0.0227,36
+austin,brkga-mp,8,improvement,7,0.0569,35
+austin,brkga-mp,8,end,7,0.0570,35

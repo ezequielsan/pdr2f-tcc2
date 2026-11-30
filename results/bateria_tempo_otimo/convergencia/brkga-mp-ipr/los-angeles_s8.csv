@@ -1,0 +1,8 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+los-angeles,brkga-mp-ipr,8,improvement,1,0.0523,62
+los-angeles,brkga-mp-ipr,8,improvement,2,0.0836,60
+los-angeles,brkga-mp-ipr,8,improvement,4,0.1437,59
+los-angeles,brkga-mp-ipr,8,improvement,6,0.2060,58
+los-angeles,brkga-mp-ipr,8,improvement,7,0.2374,57
+los-angeles,brkga-mp-ipr,8,improvement,11,0.3609,56
+los-angeles,brkga-mp-ipr,8,end,18631,600.0134,56

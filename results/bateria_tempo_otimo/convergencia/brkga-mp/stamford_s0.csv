@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+stamford,brkga-mp,0,improvement,1,0.0072,8
+stamford,brkga-mp,0,end,1,0.0072,8

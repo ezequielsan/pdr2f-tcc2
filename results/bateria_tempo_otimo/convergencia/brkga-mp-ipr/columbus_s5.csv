@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+columbus,brkga-mp-ipr,5,improvement,1,0.0238,22
+columbus,brkga-mp-ipr,5,end,1,0.0238,22

@@ -1,0 +1,5 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+new-orleans,brkga-mp,1,improvement,1,0.0289,35
+new-orleans,brkga-mp,1,improvement,6,0.1027,34
+new-orleans,brkga-mp,1,improvement,9,0.1507,33
+new-orleans,brkga-mp,1,end,89,1.2296,33

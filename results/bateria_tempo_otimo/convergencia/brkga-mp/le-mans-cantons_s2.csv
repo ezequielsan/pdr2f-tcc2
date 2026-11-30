@@ -1,0 +1,4 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+le-mans-cantons,brkga-mp,2,improvement,1,0.0101,20
+le-mans-cantons,brkga-mp,2,improvement,5,0.0318,19
+le-mans-cantons,brkga-mp,2,end,5,0.0318,19

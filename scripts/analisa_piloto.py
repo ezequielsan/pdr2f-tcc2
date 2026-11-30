@@ -20,8 +20,8 @@ PARTE 2 - mais tempo: quantas execucoes ainda melhoram depois de 600 s
   (ate' 800, 1200 e 1800 s) e quanto.
 
 TEMPO REAL: no piloto, o main_complete media o tempo com o relogio monotono
-da WSL, que sob carga prolongada atrasou ~10% em relacao ao tempo real
-(conferido pelos horarios dos arquivos, que vem do Windows). As execucoes
+da maquina, que sob carga prolongada atrasou ~10% em relacao ao tempo real
+(conferido pelos horarios de modificacao dos arquivos). As execucoes
 paradas por tempo terminaram pela rede de seguranca da API, aos 1860 s de
 relogio de parede (= tempo real). Por isso todos os tempos sao convertidos
 para tempo real: fator = 1860 / TotalTime em cada execucao parada assim; nas

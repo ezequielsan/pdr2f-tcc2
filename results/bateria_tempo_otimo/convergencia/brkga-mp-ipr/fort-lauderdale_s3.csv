@@ -1,0 +1,4 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+fort-lauderdale,brkga-mp-ipr,3,improvement,1,0.0355,42
+fort-lauderdale,brkga-mp-ipr,3,improvement,2,0.0566,41
+fort-lauderdale,brkga-mp-ipr,3,end,2,0.0566,41

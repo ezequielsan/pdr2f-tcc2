@@ -1,0 +1,12 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+milwaukee,brkga-mp-ipr,8,improvement,1,0.0947,98
+milwaukee,brkga-mp-ipr,8,improvement,2,0.1448,97
+milwaukee,brkga-mp-ipr,8,improvement,3,0.1999,96
+milwaukee,brkga-mp-ipr,8,improvement,4,0.2544,94
+milwaukee,brkga-mp-ipr,8,improvement,5,0.3074,92
+milwaukee,brkga-mp-ipr,8,improvement,7,0.4159,87
+milwaukee,brkga-mp-ipr,8,improvement,10,0.5735,86
+milwaukee,brkga-mp-ipr,8,improvement,11,0.6252,85
+milwaukee,brkga-mp-ipr,8,improvement,12,0.6815,83
+milwaukee,brkga-mp-ipr,8,improvement,17,0.9393,82
+milwaukee,brkga-mp-ipr,8,end,11720,600.0302,82

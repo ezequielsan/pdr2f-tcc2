@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+new-orleans,brkga-mp-ipr,3,improvement,1,0.0357,33
+new-orleans,brkga-mp-ipr,3,end,25022,600.0080,33

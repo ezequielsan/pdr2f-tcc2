@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+silicon-valley,brkga-mp-ipr,2,improvement,1,0.0245,20
+silicon-valley,brkga-mp-ipr,2,end,1,0.0245,20

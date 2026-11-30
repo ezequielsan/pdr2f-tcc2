@@ -1,0 +1,7 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+cologne,brkga-mp,4,improvement,1,0.0316,42
+cologne,brkga-mp,4,improvement,3,0.0657,40
+cologne,brkga-mp,4,improvement,6,0.1047,39
+cologne,brkga-mp,4,improvement,14,0.2163,38
+cologne,brkga-mp,4,improvement,23,0.3292,37
+cologne,brkga-mp,4,end,23,0.3292,37

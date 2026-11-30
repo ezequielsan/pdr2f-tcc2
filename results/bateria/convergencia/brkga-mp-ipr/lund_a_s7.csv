@@ -1,0 +1,5 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+lund_a,brkga-mp-ipr,7,improvement,1,0.1191,35
+lund_a,brkga-mp-ipr,7,improvement,2,0.1758,34
+lund_a,brkga-mp-ipr,7,improvement,12,0.9490,33
+lund_a,brkga-mp-ipr,7,end,6024,486.9833,33

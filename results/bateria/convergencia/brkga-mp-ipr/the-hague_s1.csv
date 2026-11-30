@@ -1,0 +1,4 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+the-hague,brkga-mp-ipr,1,improvement,1,0.0242,24
+the-hague,brkga-mp-ipr,1,improvement,3,0.0607,23
+the-hague,brkga-mp-ipr,1,end,3,0.0607,23

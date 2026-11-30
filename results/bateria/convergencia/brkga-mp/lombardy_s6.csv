@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+lombardy,brkga-mp,6,improvement,1,0.0048,7
+lombardy,brkga-mp,6,end,1,0.0048,7

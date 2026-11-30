@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+manhattan,brkga-mp-ipr,2,improvement,1,0.0246,22
+manhattan,brkga-mp-ipr,2,end,1,0.0246,22

@@ -1,0 +1,8 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+young1c,brkga-mp,2,improvement,1,0.2868,584
+young1c,brkga-mp,2,improvement,22,2.6523,583
+young1c,brkga-mp,2,improvement,57,6.6898,582
+young1c,brkga-mp,2,improvement,303,38.1340,581
+young1c,brkga-mp,2,improvement,411,53.6963,577
+young1c,brkga-mp,2,improvement,2676,341.4646,576
+young1c,brkga-mp,2,end,4703,600.0693,576

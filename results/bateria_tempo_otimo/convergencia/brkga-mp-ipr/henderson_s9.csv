@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+henderson,brkga-mp-ipr,9,improvement,1,0.0209,15
+henderson,brkga-mp-ipr,9,end,34563,600.0005,15

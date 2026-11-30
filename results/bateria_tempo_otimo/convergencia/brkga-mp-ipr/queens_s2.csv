@@ -1,0 +1,4 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+queens,brkga-mp-ipr,2,improvement,1,0.0348,34
+queens,brkga-mp-ipr,2,improvement,4,0.1032,33
+queens,brkga-mp-ipr,2,end,24221,600.0117,33

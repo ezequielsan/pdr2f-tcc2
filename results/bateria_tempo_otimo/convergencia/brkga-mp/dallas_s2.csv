@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+dallas,brkga-mp,2,improvement,1,0.0061,24
+dallas,brkga-mp,2,end,1,0.0061,24

@@ -1,0 +1,4 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+szczecin,brkga-mp,9,improvement,1,0.0112,18
+szczecin,brkga-mp,9,improvement,2,0.0176,17
+szczecin,brkga-mp,9,end,2,0.0176,17

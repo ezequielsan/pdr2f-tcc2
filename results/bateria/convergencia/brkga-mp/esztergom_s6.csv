@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+esztergom,brkga-mp,6,improvement,1,0.0070,33
+esztergom,brkga-mp,6,end,1,0.0070,33

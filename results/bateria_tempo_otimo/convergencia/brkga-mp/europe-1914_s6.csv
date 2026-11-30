@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+europe-1914,brkga-mp,6,improvement,1,0.0083,14
+europe-1914,brkga-mp,6,end,1,0.0083,14

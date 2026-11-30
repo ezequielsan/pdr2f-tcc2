@@ -1,0 +1,6 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+liberia-east,brkga-mp-ipr,2,improvement,1,0.0310,36
+liberia-east,brkga-mp-ipr,2,improvement,2,0.0516,35
+liberia-east,brkga-mp-ipr,2,improvement,4,0.0934,34
+liberia-east,brkga-mp-ipr,2,improvement,8,0.1750,33
+liberia-east,brkga-mp-ipr,2,end,8,0.1750,33

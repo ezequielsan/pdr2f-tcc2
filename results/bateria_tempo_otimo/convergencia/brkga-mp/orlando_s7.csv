@@ -1,0 +1,10 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+orlando,brkga-mp,7,improvement,1,0.0250,73
+orlando,brkga-mp,7,improvement,3,0.0459,72
+orlando,brkga-mp,7,improvement,4,0.0561,71
+orlando,brkga-mp,7,improvement,7,0.0864,70
+orlando,brkga-mp,7,improvement,12,0.1361,69
+orlando,brkga-mp,7,improvement,15,0.1664,68
+orlando,brkga-mp,7,improvement,20,0.2152,67
+orlando,brkga-mp,7,improvement,31,0.3224,66
+orlando,brkga-mp,7,end,31,0.3224,66

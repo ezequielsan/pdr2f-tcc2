@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+new-york-city-boroughs,brkga-mp,0,improvement,1,0.0049,4
+new-york-city-boroughs,brkga-mp,0,end,1,0.0049,4

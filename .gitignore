@@ -49,3 +49,12 @@ __pycache__/
 /results/bateria/tarefas.txt
 /results/bateria/.feitas
 /results/bateria/.treino
+/results/bateria_tempo_otimo/tarefas.txt
+/results/bateria_tempo_otimo/.feitas
+/results/bateria_tempo_otimo/.treino
+
+# Execucoes descartadas (interrompidas e refeitas do zero)
+/results/_descartado/
+
+# Copias locais dos arquivos do texto do TCC (o texto fica no Overleaf)
+/Claude outputs/

@@ -1,0 +1,7 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+seattle,brkga-mp-ipr,0,improvement,1,0.0875,52
+seattle,brkga-mp-ipr,0,improvement,2,0.1367,51
+seattle,brkga-mp-ipr,0,improvement,4,0.2408,50
+seattle,brkga-mp-ipr,0,improvement,6,0.3318,49
+seattle,brkga-mp-ipr,0,improvement,8,0.4104,48
+seattle,brkga-mp-ipr,0,end,8,0.4104,48

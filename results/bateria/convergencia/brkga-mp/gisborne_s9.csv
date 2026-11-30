@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+gisborne,brkga-mp,9,improvement,1,0.0051,6
+gisborne,brkga-mp,9,end,1,0.0051,6

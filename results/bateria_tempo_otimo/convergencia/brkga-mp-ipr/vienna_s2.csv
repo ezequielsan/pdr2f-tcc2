@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+vienna,brkga-mp-ipr,2,improvement,1,0.0191,11
+vienna,brkga-mp-ipr,2,end,1,0.0191,11

@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+surrey,brkga-mp,2,improvement,1,0.0070,4
+surrey,brkga-mp,2,end,1,0.0070,4

@@ -1,0 +1,4 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+dresden,brkga-mp-ipr,3,improvement,1,0.0699,43
+dresden,brkga-mp-ipr,3,improvement,2,0.1148,41
+dresden,brkga-mp-ipr,3,end,74,3.3996,41

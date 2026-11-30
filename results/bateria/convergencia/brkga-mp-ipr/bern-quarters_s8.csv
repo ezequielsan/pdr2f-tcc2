@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+bern-quarters,brkga-mp-ipr,8,improvement,1,0.0237,15
+bern-quarters,brkga-mp-ipr,8,end,1,0.0238,15

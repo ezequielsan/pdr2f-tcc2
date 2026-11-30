@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+ad-hoc-net_20_0.6,brkga-mp,0,improvement,1,0.0073,3
+ad-hoc-net_20_0.6,brkga-mp,0,end,1,0.0073,3

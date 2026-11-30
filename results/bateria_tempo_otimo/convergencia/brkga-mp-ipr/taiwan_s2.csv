@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+taiwan,brkga-mp-ipr,2,improvement,1,0.0160,15
+taiwan,brkga-mp-ipr,2,end,1,0.0160,15

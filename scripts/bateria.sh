@@ -9,7 +9,7 @@
 #   - 10 sementes (0 a 9), AS MESMAS nos dois bracos,
 #   - 1 thread por execucao, sem warm start,
 #   - para no PRIMEIRO destes eventos:
-#       1. 600 s de tempo REAL (relogio de parede, robusto aos saltos da WSL),
+#       1. 600 s de tempo REAL (relogio de parede, robusto aos saltos do relogio),
 #       2. alvo atingido (otimo provado pelo PLI ou ceil(2n/3) das cubicas),
 #       3. limite de geracoes da categoria de tamanho (configs/
 #          limites_geracoes.csv, definido no piloto: regra 1,5 x maximo),

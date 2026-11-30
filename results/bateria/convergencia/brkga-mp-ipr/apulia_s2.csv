@@ -1,0 +1,15 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+apulia,brkga-mp-ipr,2,improvement,1,0.1926,139
+apulia,brkga-mp-ipr,2,improvement,2,0.3246,137
+apulia,brkga-mp-ipr,2,improvement,3,0.4636,131
+apulia,brkga-mp-ipr,2,improvement,5,0.7267,130
+apulia,brkga-mp-ipr,2,improvement,7,0.9562,128
+apulia,brkga-mp-ipr,2,improvement,8,1.0781,127
+apulia,brkga-mp-ipr,2,improvement,10,1.3135,124
+apulia,brkga-mp-ipr,2,improvement,12,1.5368,123
+apulia,brkga-mp-ipr,2,improvement,13,1.6645,121
+apulia,brkga-mp-ipr,2,improvement,17,2.1186,120
+apulia,brkga-mp-ipr,2,improvement,19,2.3654,119
+apulia,brkga-mp-ipr,2,improvement,20,2.4496,118
+apulia,brkga-mp-ipr,2,improvement,22,2.6875,116
+apulia,brkga-mp-ipr,2,end,4806,600.0064,116

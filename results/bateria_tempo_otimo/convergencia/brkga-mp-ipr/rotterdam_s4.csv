@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+rotterdam,brkga-mp-ipr,4,improvement,1,0.0263,13
+rotterdam,brkga-mp-ipr,4,end,1,0.0263,13

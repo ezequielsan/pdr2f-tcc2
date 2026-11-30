@@ -1,0 +1,8 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+hamburg,brkga-mp-ipr,5,improvement,1,0.1073,53
+hamburg,brkga-mp-ipr,5,improvement,2,0.1613,52
+hamburg,brkga-mp-ipr,5,improvement,4,0.2809,51
+hamburg,brkga-mp-ipr,5,improvement,6,0.4051,50
+hamburg,brkga-mp-ipr,5,improvement,7,0.4672,49
+hamburg,brkga-mp-ipr,5,improvement,8,0.5201,48
+hamburg,brkga-mp-ipr,5,end,6024,375.3879,48

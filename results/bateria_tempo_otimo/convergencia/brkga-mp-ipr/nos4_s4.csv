@@ -1,0 +1,7 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+nos4,brkga-mp-ipr,4,improvement,1,0.0445,58
+nos4,brkga-mp-ipr,4,improvement,2,0.0715,57
+nos4,brkga-mp-ipr,4,improvement,13,0.3791,56
+nos4,brkga-mp-ipr,4,improvement,18,0.5145,55
+nos4,brkga-mp-ipr,4,improvement,1029,31.2741,54
+nos4,brkga-mp-ipr,4,end,20575,600.0167,54

@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+montreal,brkga-mp,0,improvement,1,0.0096,12
+montreal,brkga-mp,0,end,1,0.0097,12

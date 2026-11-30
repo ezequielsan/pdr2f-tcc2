@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+madrid-districts,brkga-mp-ipr,3,improvement,1,0.0170,10
+madrid-districts,brkga-mp-ipr,3,end,1,0.0170,10

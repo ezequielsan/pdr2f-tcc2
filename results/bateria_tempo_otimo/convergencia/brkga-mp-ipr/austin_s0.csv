@@ -1,0 +1,4 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+austin,brkga-mp-ipr,0,improvement,1,0.0350,36
+austin,brkga-mp-ipr,0,improvement,3,0.0789,35
+austin,brkga-mp-ipr,0,end,3,0.0789,35

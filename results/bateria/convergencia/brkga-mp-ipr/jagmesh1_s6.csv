@@ -1,0 +1,13 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+jagmesh1,brkga-mp-ipr,6,improvement,1,0.7210,506
+jagmesh1,brkga-mp-ipr,6,improvement,2,1.1568,502
+jagmesh1,brkga-mp-ipr,6,improvement,67,58.8012,469
+jagmesh1,brkga-mp-ipr,6,improvement,339,207.2384,468
+jagmesh1,brkga-mp-ipr,6,improvement,344,209.2054,467
+jagmesh1,brkga-mp-ipr,6,improvement,354,213.1643,466
+jagmesh1,brkga-mp-ipr,6,improvement,360,215.6380,465
+jagmesh1,brkga-mp-ipr,6,improvement,368,218.7417,464
+jagmesh1,brkga-mp-ipr,6,improvement,410,237.9464,463
+jagmesh1,brkga-mp-ipr,6,improvement,472,265.2255,462
+jagmesh1,brkga-mp-ipr,6,improvement,755,454.7105,461
+jagmesh1,brkga-mp-ipr,6,end,981,600.0976,461

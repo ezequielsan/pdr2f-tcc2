@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+windsor,brkga-mp-ipr,2,improvement,1,0.0167,11
+windsor,brkga-mp-ipr,2,end,1,0.0167,11

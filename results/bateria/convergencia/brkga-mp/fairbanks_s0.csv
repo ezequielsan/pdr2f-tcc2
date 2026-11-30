@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+fairbanks,brkga-mp,0,improvement,1,0.0052,10
+fairbanks,brkga-mp,0,end,1,0.0052,10

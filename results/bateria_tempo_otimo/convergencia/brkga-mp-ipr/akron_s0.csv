@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+akron,brkga-mp-ipr,0,improvement,1,0.0183,11
+akron,brkga-mp-ipr,0,end,1,0.0183,11

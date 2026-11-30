@@ -1,0 +1,9 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+philadelphia,brkga-mp-ipr,2,improvement,1,0.1415,82
+philadelphia,brkga-mp-ipr,2,improvement,3,0.3205,81
+philadelphia,brkga-mp-ipr,2,improvement,4,0.4086,78
+philadelphia,brkga-mp-ipr,2,improvement,6,0.5583,76
+philadelphia,brkga-mp-ipr,2,improvement,11,0.9459,75
+philadelphia,brkga-mp-ipr,2,improvement,15,1.2672,74
+philadelphia,brkga-mp-ipr,2,improvement,20,1.6658,73
+philadelphia,brkga-mp-ipr,2,end,6024,523.2263,73

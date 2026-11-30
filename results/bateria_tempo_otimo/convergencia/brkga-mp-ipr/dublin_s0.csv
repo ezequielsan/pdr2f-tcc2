@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+dublin,brkga-mp-ipr,0,improvement,1,0.0198,12
+dublin,brkga-mp-ipr,0,end,1,0.0198,12

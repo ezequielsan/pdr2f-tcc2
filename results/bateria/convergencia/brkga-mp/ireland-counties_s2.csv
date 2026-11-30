@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+ireland-counties,brkga-mp,2,improvement,1,0.0108,18
+ireland-counties,brkga-mp,2,end,1,0.0108,18

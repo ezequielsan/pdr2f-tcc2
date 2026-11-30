@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""diagnostico_relogio.py: detecta saltos do relogio e pausas da WSL.
+"""diagnostico_relogio.py: detecta saltos do relogio e pausas do sistema.
 
 Roda 6 processos ocupados (como o irace) e, num processo separado, acorda a
 cada 50 ms comparando dois relogios:

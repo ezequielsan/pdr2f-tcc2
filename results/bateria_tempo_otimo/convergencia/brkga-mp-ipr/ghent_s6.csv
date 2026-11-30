@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+ghent,brkga-mp-ipr,6,improvement,1,0.0183,13
+ghent,brkga-mp-ipr,6,end,1,0.0183,13

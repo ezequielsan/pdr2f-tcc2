@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+10_3,brkga-mp,6,improvement,1,0.0046,6
+10_3,brkga-mp,6,end,1,0.0046,6

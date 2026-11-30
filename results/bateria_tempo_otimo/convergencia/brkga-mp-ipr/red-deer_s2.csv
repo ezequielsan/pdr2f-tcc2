@@ -1,0 +1,6 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+red-deer,brkga-mp-ipr,2,improvement,1,0.0399,45
+red-deer,brkga-mp-ipr,2,improvement,2,0.0658,44
+red-deer,brkga-mp-ipr,2,improvement,4,0.1190,43
+red-deer,brkga-mp-ipr,2,improvement,5,0.1446,42
+red-deer,brkga-mp-ipr,2,end,5,0.1446,42

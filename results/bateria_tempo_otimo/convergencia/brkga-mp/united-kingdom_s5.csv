@@ -1,0 +1,16 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+united-kingdom,brkga-mp,5,improvement,1,0.0374,115
+united-kingdom,brkga-mp,5,improvement,4,0.0873,113
+united-kingdom,brkga-mp,5,improvement,6,0.1185,112
+united-kingdom,brkga-mp,5,improvement,7,0.1338,111
+united-kingdom,brkga-mp,5,improvement,8,0.1504,110
+united-kingdom,brkga-mp,5,improvement,9,0.1653,108
+united-kingdom,brkga-mp,5,improvement,12,0.2141,107
+united-kingdom,brkga-mp,5,improvement,15,0.2656,106
+united-kingdom,brkga-mp,5,improvement,18,0.3165,105
+united-kingdom,brkga-mp,5,improvement,22,0.3817,103
+united-kingdom,brkga-mp,5,improvement,23,0.3990,102
+united-kingdom,brkga-mp,5,improvement,34,0.5805,101
+united-kingdom,brkga-mp,5,improvement,41,0.6997,100
+united-kingdom,brkga-mp,5,improvement,57,0.9543,99
+united-kingdom,brkga-mp,5,end,57,0.9543,99

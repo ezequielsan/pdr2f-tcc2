@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+new-haven,brkga-mp-ipr,3,improvement,1,0.0160,11
+new-haven,brkga-mp-ipr,3,end,1,0.0160,11

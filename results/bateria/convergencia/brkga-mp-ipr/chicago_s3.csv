@@ -1,0 +1,8 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+chicago,brkga-mp-ipr,3,improvement,1,0.0747,51
+chicago,brkga-mp-ipr,3,improvement,2,0.1122,50
+chicago,brkga-mp-ipr,3,improvement,4,0.2035,49
+chicago,brkga-mp-ipr,3,improvement,5,0.2459,48
+chicago,brkga-mp-ipr,3,improvement,8,0.4059,47
+chicago,brkga-mp-ipr,3,improvement,9,0.4661,46
+chicago,brkga-mp-ipr,3,end,9,0.4661,46

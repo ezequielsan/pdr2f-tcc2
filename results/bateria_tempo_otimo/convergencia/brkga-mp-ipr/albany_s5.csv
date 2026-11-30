@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+albany,brkga-mp-ipr,5,improvement,1,0.0216,15
+albany,brkga-mp-ipr,5,end,1,0.0216,15

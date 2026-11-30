@@ -1,0 +1,8 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+cubic_250,brkga-mp,0,improvement,1,0.0758,187
+cubic_250,brkga-mp,0,improvement,2,0.1106,186
+cubic_250,brkga-mp,0,improvement,3,0.1464,185
+cubic_250,brkga-mp,0,improvement,22,0.7848,182
+cubic_250,brkga-mp,0,improvement,85,2.9305,181
+cubic_250,brkga-mp,0,improvement,2293,87.8294,180
+cubic_250,brkga-mp,0,end,15951,600.0272,180

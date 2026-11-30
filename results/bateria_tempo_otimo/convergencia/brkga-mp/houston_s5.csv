@@ -1,0 +1,6 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+houston,brkga-mp,5,improvement,1,0.0202,48
+houston,brkga-mp,5,improvement,3,0.0359,47
+houston,brkga-mp,5,improvement,5,0.0514,46
+houston,brkga-mp,5,improvement,12,0.1085,45
+houston,brkga-mp,5,end,69230,600.0069,45

@@ -1,0 +1,4 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+cincinnati,brkga-mp,9,improvement,1,0.0114,26
+cincinnati,brkga-mp,9,improvement,4,0.0280,25
+cincinnati,brkga-mp,9,end,4,0.0280,25

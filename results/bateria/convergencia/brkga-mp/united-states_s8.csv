@@ -1,0 +1,4 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+united-states,brkga-mp,8,improvement,1,0.0110,28
+united-states,brkga-mp,8,improvement,3,0.0248,27
+united-states,brkga-mp,8,end,3,0.0248,27

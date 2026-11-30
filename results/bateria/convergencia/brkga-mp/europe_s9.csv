@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+europe,brkga-mp,9,improvement,1,0.0096,27
+europe,brkga-mp,9,end,1,0.0096,27

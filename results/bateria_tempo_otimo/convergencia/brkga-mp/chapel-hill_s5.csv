@@ -1,0 +1,16 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+chapel-hill,brkga-mp,5,improvement,1,0.0473,155
+chapel-hill,brkga-mp,5,improvement,5,0.1247,154
+chapel-hill,brkga-mp,5,improvement,6,0.1449,153
+chapel-hill,brkga-mp,5,improvement,7,0.1652,152
+chapel-hill,brkga-mp,5,improvement,8,0.1851,150
+chapel-hill,brkga-mp,5,improvement,9,0.2034,149
+chapel-hill,brkga-mp,5,improvement,11,0.2433,147
+chapel-hill,brkga-mp,5,improvement,14,0.3002,143
+chapel-hill,brkga-mp,5,improvement,20,0.4209,141
+chapel-hill,brkga-mp,5,improvement,21,0.4409,139
+chapel-hill,brkga-mp,5,improvement,23,0.4819,136
+chapel-hill,brkga-mp,5,improvement,31,0.6426,134
+chapel-hill,brkga-mp,5,improvement,36,0.7391,133
+chapel-hill,brkga-mp,5,improvement,42,0.8507,132
+chapel-hill,brkga-mp,5,end,30057,600.0039,132

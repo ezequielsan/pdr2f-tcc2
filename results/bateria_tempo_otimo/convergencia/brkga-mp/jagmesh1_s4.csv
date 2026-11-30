@@ -1,0 +1,12 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+jagmesh1,brkga-mp,4,improvement,1,0.1681,506
+jagmesh1,brkga-mp,4,improvement,10,4.3740,504
+jagmesh1,brkga-mp,4,improvement,17,4.8574,501
+jagmesh1,brkga-mp,4,improvement,194,17.1669,500
+jagmesh1,brkga-mp,4,improvement,515,42.9049,499
+jagmesh1,brkga-mp,4,improvement,694,55.3002,498
+jagmesh1,brkga-mp,4,improvement,2145,165.6826,497
+jagmesh1,brkga-mp,4,improvement,2298,176.1468,496
+jagmesh1,brkga-mp,4,improvement,3498,269.1571,495
+jagmesh1,brkga-mp,4,improvement,5176,398.0174,494
+jagmesh1,brkga-mp,4,end,7885,600.0282,494

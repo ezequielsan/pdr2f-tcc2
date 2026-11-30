@@ -1,0 +1,6 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+san-antonio,brkga-mp-ipr,0,improvement,1,0.3459,375
+san-antonio,brkga-mp-ipr,0,improvement,3,0.7136,374
+san-antonio,brkga-mp-ipr,0,improvement,4,0.9011,373
+san-antonio,brkga-mp-ipr,0,improvement,7,1.4906,372
+san-antonio,brkga-mp-ipr,0,end,7,1.4906,372

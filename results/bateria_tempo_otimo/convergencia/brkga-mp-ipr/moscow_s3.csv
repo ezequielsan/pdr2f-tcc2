@@ -1,0 +1,9 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+moscow,brkga-mp-ipr,3,improvement,1,0.0553,67
+moscow,brkga-mp-ipr,3,improvement,2,0.0884,66
+moscow,brkga-mp-ipr,3,improvement,3,0.1213,65
+moscow,brkga-mp-ipr,3,improvement,5,0.1856,64
+moscow,brkga-mp-ipr,3,improvement,7,0.2521,63
+moscow,brkga-mp-ipr,3,improvement,10,0.3519,62
+moscow,brkga-mp-ipr,3,improvement,13,0.4503,61
+moscow,brkga-mp-ipr,3,end,17213,600.0062,61

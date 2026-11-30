@@ -1,0 +1,13 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+calgary,brkga-mp-ipr,3,improvement,1,0.1012,122
+calgary,brkga-mp-ipr,3,improvement,2,0.1618,121
+calgary,brkga-mp-ipr,3,improvement,3,0.2197,115
+calgary,brkga-mp-ipr,3,improvement,7,0.4563,111
+calgary,brkga-mp-ipr,3,improvement,8,0.5178,110
+calgary,brkga-mp-ipr,3,improvement,12,0.7570,108
+calgary,brkga-mp-ipr,3,improvement,14,0.8765,107
+calgary,brkga-mp-ipr,3,improvement,16,0.9924,104
+calgary,brkga-mp-ipr,3,improvement,21,1.2874,102
+calgary,brkga-mp-ipr,3,improvement,27,1.6280,101
+calgary,brkga-mp-ipr,3,improvement,30,1.7965,100
+calgary,brkga-mp-ipr,3,end,9494,603.1190,100

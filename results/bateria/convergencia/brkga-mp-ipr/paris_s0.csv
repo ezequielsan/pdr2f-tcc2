@@ -1,0 +1,3 @@
+Instance,Algorithm,Seed,Event,Generation,Time,Weight
+paris,brkga-mp-ipr,0,improvement,1,0.0162,20
+paris,brkga-mp-ipr,0,end,1,0.0162,20
