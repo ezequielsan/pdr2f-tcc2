@@ -27,13 +27,11 @@ RAIZ = Path(__file__).resolve().parent.parent
 BASE = RAIZ / "results" / "baseline"
 SAIDA_PLI = RAIZ / "pli" / "integer_linear_program" / "output" / "geoinstances"
 
-
 def main():
     pli = {r["Instance"]: r for r in csv.DictReader((BASE / "pli_todas.csv").open())}
     vns = {r["Instance"]: r for r in csv.DictReader((BASE / "vns_k2.csv").open())}
     erros = []
 
-    # Rodadas do PLI nas duplicatas gn-*: so' interessam as OPTIMAL.
     otimo_gn = {}
     for arq in sorted(SAIDA_PLI.glob("gn-*.csv")):
         linha = next(csv.DictReader(arq.open()))
@@ -54,7 +52,7 @@ def main():
             alvo, fonte = otimo_gn[nome], "PLI_OPTIMAL_GN"
 
         if r["Class"] == "random_cubic":
-            limite = -(-2 * n // 3)          # ceil(2n/3)
+            limite = -(-2 * n // 3)
             if peso < limite:
                 erros.append(f"{nome}: PLI {peso} abaixo do limite inferior {limite}")
             if alvo == "":
@@ -81,7 +79,6 @@ def main():
     for fonte, k in sorted(contagem.items()):
         print(f"  {fonte:<20}{k:>4}")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

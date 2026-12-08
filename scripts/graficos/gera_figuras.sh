@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# gera_figuras.sh: gera todas as figuras do TCC 2 em results/figuras/.
+# gera_figuras.sh: gera todas as figuras em results/figuras/.
 # Uso (a partir da raiz do repositorio): ./scripts/graficos/gera_figuras.sh
 set -euo pipefail
 cd "$(dirname "$0")/../.."

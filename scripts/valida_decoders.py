@@ -32,7 +32,6 @@ VARIANTES = [
     ("permutacao+reducao", "PermRedBest"),
 ]
 
-
 def carrega_pli():
     dados = {}
     for caminho in SAIDA_PLI.glob("*/*.csv"):
@@ -42,7 +41,6 @@ def carrega_pli():
                 linha["classe"] = classe
                 dados[linha["G"]] = linha
     return dados
-
 
 def main():
     if len(sys.argv) != 2:
@@ -115,7 +113,6 @@ def main():
 
     print("\nOK: nenhuma solucao inviavel e nenhuma abaixo do otimo.")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

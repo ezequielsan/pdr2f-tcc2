@@ -1,25 +1,14 @@
 /*******************************************************************************
- * test_decoders.cpp: testes dos dois decodificadores e da busca local.
+ * test_decoders.cpp: testes dos decodificadores e da busca local de reducao.
  *
- * Quatro blocos:
- *
- *   1. REGRESSAO. Os dois exemplos trabalhados a mao em
- *      claude/melhorias_decodificador_explicado.md precisam sair exatamente
- *      como la': o caminho P7 em que a reducao leva o peso de 9 ao otimo 6, e
- *      a estrela em que o reparo do Torres gasta o dobro do otimo e a reducao
- *      NAO conserta -- limitacao conhecida, documentada como teste.
- *
- *   2. REDUCAO RAPIDA x REFERENCIA. A reducao usa verificacao incremental,
- *      reverificando apenas o que a mudanca pode ter quebrado. A
- *      implementacao de referencia chama a verificacao global O(n+m) a cada
- *      tentativa. As duas tem de produzir a MESMA rotulacao final. Este e' o
- *      teste central deste arquivo.
- *
- *   3. INVARIANTES. Os dois decodificadores sempre devolvem solucao viavel,
- *      com e sem reducao; a reducao nunca aumenta o peso; e a decodificacao e'
- *      deterministica.
- *
- *   4. REPARO. O reparo do Torres, isoladamente, deixa a rotulacao viavel.
+ *   1. exemplos com resultado conhecido: o caminho P7, em que a reducao leva o
+ *      peso de 9 ao otimo 6, e uma estrela, em que o reparo de Torres (2026)
+ *      usa o dobro do otimo;
+ *   2. a reducao incremental produz a mesma rotulacao que a versao de
+ *      referencia, que usa a verificacao global a cada tentativa;
+ *   3. os decodificadores sempre devolvem solucao viavel, a reducao nunca
+ *      aumenta o peso e a decodificacao e' deterministica;
+ *   4. o reparo de Torres (2026) deixa a rotulacao viavel.
  *
  * Uso:  ./test_decoders [<instancia> ...]
  ******************************************************************************/
@@ -82,19 +71,16 @@ std::vector<std::vector<unsigned>> from_edges(
     return m;
 }
 
-} // namespace
+}
 
 int main(int argc, char* argv[]) {
     std::cout << "==============================================================\n"
                  " Testes dos decodificadores e da busca local de reducao\n"
                  "==============================================================\n";
 
-    /*-------------------------------------------------------------------------
-     * 1. Regressao dos exemplos trabalhados
-     *-----------------------------------------------------------------------*/
     std::cout << "\n[1] Exemplos trabalhados a mao\n";
 
-    {   // Caminho P7, otimo 6.
+    {
         const PDR2F_Instance p7(write_matrix("p7",
             from_edges(7, {{0,1},{1,2},{2,3},{3,4},{4,5},{5,6}})));
         const std::vector<double> keys =
@@ -113,7 +99,7 @@ int main(int argc, char* argv[]) {
                + std::to_string(com.weight));
     }
 
-    {   // Estrela: centro 0 e cinco folhas; otimo 3.
+    {
         const PDR2F_Instance star(write_matrix("star",
             from_edges(6, {{0,1},{0,2},{0,3},{0,4},{0,5}})));
         const std::vector<double> keys =
@@ -131,11 +117,6 @@ int main(int argc, char* argv[]) {
                "obtido " + to_text(com.labels) + ", peso "
                + std::to_string(com.weight));
 
-        // O decodificador por permutacao atinge o otimo SE a ordem colocar o
-        // centro na frente: ali o ganho dele e' 6 e o rotulo vira 3. Com as
-        // chaves acima o centro e' o quinto da ordem, e o resultado e' o
-        // mesmo 6. A qualidade depende da ORDEM -- e e' exatamente a ordem
-        // que a evolucao otimiza.
         const std::vector<double> center_first =
             {0.05, 0.30, 0.10, 0.20, 0.15, 0.40};
         const PDR2F_Solution bom = decode_permutation(star, center_first, true);
@@ -151,9 +132,6 @@ int main(int argc, char* argv[]) {
                + std::to_string(ruim.weight));
     }
 
-    /*-------------------------------------------------------------------------
-     * 2. Reducao rapida x reducao de referencia
-     *-----------------------------------------------------------------------*/
     std::cout << "\n[2] Reducao incremental x verificacao global (referencia)\n";
 
     std::vector<std::string> graphs;
@@ -179,7 +157,7 @@ int main(int argc, char* argv[]) {
     graphs.push_back(write_matrix("misto", from_edges(8, {{0,1},{1,2},{2,3}})));
     names.push_back("P4 mais 4 isolados");
 
-    {   // K7
+    {
         std::vector<std::pair<unsigned,unsigned>> e;
         for(unsigned i = 0; i < 7; ++i)
             for(unsigned j = i + 1; j < 7; ++j) e.emplace_back(i, j);
@@ -207,9 +185,6 @@ int main(int argc, char* argv[]) {
             std::vector<double> keys(instance.num_nodes);
             for(double& k : keys) k = key(rng);
 
-            // Parte-se sempre de uma rotulacao VIAVEL, que e' a pre-condicao
-            // da reducao. Alternam-se os dois decodificadores para cobrir
-            // perfis diferentes de solucao de entrada.
             const PDR2F_Solution base = (t % 2 == 0)
                 ? decode_threshold(instance, keys, false)
                 : decode_permutation(instance, keys, false);
@@ -235,9 +210,6 @@ int main(int argc, char* argv[]) {
     std::cout << "      total: " << compared << " rotulacoes reduzidas pelos"
                  " dois caminhos\n";
 
-    /*-------------------------------------------------------------------------
-     * 3. Invariantes dos decodificadores
-     *-----------------------------------------------------------------------*/
     std::cout << "\n[3] Invariantes: viabilidade, monotonicidade, determinismo\n";
 
     for(std::size_t g = 0; g < graphs.size(); ++g) {
@@ -259,14 +231,12 @@ int main(int argc, char* argv[]) {
                 if(th.weight != weight(th.labels)) ++infeasible;
                 if(pm.weight != weight(pm.labels)) ++infeasible;
 
-                // Determinismo: decodificar de novo da' o mesmo.
                 if(decode_threshold(instance, keys, reduction).labels != th.labels)
                     ++nondeterministic;
                 if(decode_permutation(instance, keys, reduction).labels != pm.labels)
                     ++nondeterministic;
             }
 
-            // A reducao nunca aumenta o peso.
             if(decode_threshold(instance, keys, true).weight
                  > decode_threshold(instance, keys, false).weight) ++increased;
             if(decode_permutation(instance, keys, true).weight
@@ -280,9 +250,6 @@ int main(int argc, char* argv[]) {
                + std::to_string(nondeterministic) + " nao deterministicos");
     }
 
-    /*-------------------------------------------------------------------------
-     * 4. O reparo do Torres, isoladamente, deixa a rotulacao viavel
-     *-----------------------------------------------------------------------*/
     std::cout << "\n[4] O reparo de Torres deixa a rotulacao viavel\n";
 
     for(std::size_t g = 0; g < graphs.size(); ++g) {

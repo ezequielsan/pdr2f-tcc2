@@ -24,16 +24,14 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import dados    # noqa: E402
-import estilo   # noqa: E402
+import dados
+import estilo
 
 MP, IPR = dados.METODOS
-
 
 def placar(a, b):
     """(vitorias do IPR, empates, vitorias do MP), dado a = MP e b = IPR."""
     return int((b < a).sum()), int((b == a).sum()), int((a < b).sum())
-
 
 def main():
     e = dados.execucoes()
@@ -74,7 +72,6 @@ def main():
         print(f"  {nome}: soma das diferencas das medias = {d[f].dif_media.sum():.1f} "
               f"em {int(f.sum())} instancias")
 
-    # Variacao entre as 10 execucoes de cada metodo (sigma_z e amplitude).
     amp = (e.groupby(["Instance", "Algorithm"]).Weight
              .agg(lambda z: z.max() - z.min()).rename("amp").reset_index())
     rv = r.merge(amp, on=["Instance", "Algorithm"])
@@ -103,7 +100,6 @@ def main():
     ax.set_ylabel(r"$\bar{z}_{\mathrm{MP}} - \bar{z}_{\mathrm{IPR}}$")
     estilo.salva(fig, ax, dados.FIGURAS / "mp_vs_ipr.pdf", legenda="upper left")
     print(f"\nFigura gravada em {dados.FIGURAS.relative_to(dados.RAIZ)}/mp_vs_ipr.pdf")
-
 
 if __name__ == "__main__":
     main()

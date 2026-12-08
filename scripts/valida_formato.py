@@ -25,7 +25,6 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 INSTANCIAS = RAIZ / "instances"
 
-
 def le_matriz(caminho):
     """Leitura independente: devolve a matriz 0/1 das linhas nao vazias."""
     linhas = []
@@ -37,7 +36,6 @@ def le_matriz(caminho):
             valores = texto.replace(",", " ").split()
             linhas.append([0.0 if float(v) == 0.0 else 1.0 for v in valores])
     return linhas
-
 
 def main():
     arquivos = sorted(INSTANCIAS.glob("*/*.txt"))
@@ -111,7 +109,6 @@ def main():
     print("\nOK: todas quadradas, todas simetricas, diagonal uniforme por arquivo.")
     print("A leitura pelo triangulo superior e' segura para esta base.")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

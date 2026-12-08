@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 ###############################################################################
 # simula_empates.sh: como simula_cobertura.sh, mas com o avaliador que devolve
-# PESOS INTEIROS (empates exatos), como na 3a calibracao (custo = peso).
+# PESOS INTEIROS (empates exatos), como na calibracao (custo = peso).
 # Compara o cenario configurado (8000, elitistLimit 0) com mais instancias
 # novas por iteracao. Usa 1 nucleo, ~15-20 min.
 #
 # Uso (a partir da raiz do repositorio):  ./irace/simulacao/simula_empates.sh
 ###############################################################################
 set -euo pipefail
-cd "$(dirname "$0")/.."      # irace/
+cd "$(dirname "$0")/.."
 command -v irace > /dev/null || { echo "ERRO: irace nao esta no PATH" >&2; exit 1; }
 OUT="simulacao/resultado-empates.txt"
 : > "$OUT"

@@ -1,20 +1,14 @@
 #!/usr/bin/env bash
 ###############################################################################
-# run_pli.sh: roda o PLI (Julia + CPLEX) sobre as instancias do projeto.
+# run_pli.sh: executa o modelo de PLI (Julia + CPLEX) sobre as instancias.
 #
-# As instancias ficam em instances/<classe>/ e cada resultado vai para
-# pli/integer_linear_program/output/<classe>/<instancia>.csv.
-# Instancias ja' processadas sao puladas, entao o script pode ser
-# interrompido e retomado.
+# As instancias ficam em instances/<classe>/ e cada resultado e' gravado em
+# pli/integer_linear_program/output/<classe>/<instancia>.csv. Instancias ja'
+# processadas sao puladas.
 #
 # Uso:
 #   ./scripts/run_pli.sh                          # todas as classes
 #   ./scripts/run_pli.sh random wireless-networks # apenas estas
-#
-# Por que este script existe, em vez de usar o run_all.sh do autor: aquele
-# le' de pli/integer_linear_program/input/, diretorio que NAO copiamos (as
-# instancias ja' estao em instances/). O arquivo do autor fica preservado,
-# sem modificacoes, por causa da GPL-3.0.
 ###############################################################################
 
 set -u
@@ -50,8 +44,6 @@ for classe in $CLASSES; do
         fi
 
         echo "==> $classe/$nome"
-        # O pli.jl faz include("../greedy/...") com caminho relativo ao
-        # diretorio de trabalho, por isso o cd.
         ( cd "$PLI" && julia pli.jl "$entrada" "$saida_dir" )
     done
 done

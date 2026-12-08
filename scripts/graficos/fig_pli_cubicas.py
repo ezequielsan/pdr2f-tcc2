@@ -21,13 +21,12 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import estilo  # noqa: E402
+import estilo
 
 RAIZ = Path(__file__).resolve().parents[2]
 PLI = RAIZ / "results" / "baseline" / "pli_todas.csv"
 TREINO = RAIZ / "irace" / "treino.txt"
 SAIDA = RAIZ / "results" / "figuras"
-
 
 def main():
     SAIDA.mkdir(parents=True, exist_ok=True)
@@ -56,7 +55,6 @@ def main():
     print(c[["Instance", "NumNodes", "Weight", "Status", "LB", "delta", "gap"]]
           .to_string(index=False))
     print(f"\nFiguras gravadas em {SAIDA.relative_to(RAIZ)}/")
-
 
 if __name__ == "__main__":
     main()

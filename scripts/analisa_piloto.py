@@ -46,16 +46,13 @@ if "--limite-bateria" in sys.argv:
 BRACOS = ["brkga-mp", "brkga-mp-ipr"]
 saida = []
 
-
 def out(s=""):
     print(s)
     saida.append(s)
 
-
 def quantil(v, q):
     v = sorted(v)
     return v[min(len(v) - 1, max(0, math.ceil(q * len(v)) - 1))]
-
 
 class Execucao:
     def __init__(self, linha):
@@ -125,11 +122,9 @@ class Execucao:
         peso = self.melhoras[i - 1][2] if i else self.melhoras[0][2]
         return peso, tempo
 
-
 def cortes_tercis(ns):
     a, b = quantil(ns, 1 / 3), quantil(ns, 2 / 3)
     return (f"tercis ({a}/{b})", [a, b])
-
 
 def categoria(n, cortes):
     for k, c in enumerate(cortes):
@@ -137,13 +132,11 @@ def categoria(n, cortes):
             return k
     return len(cortes)
 
-
 def rotulo(cortes, k):
     if not cortes:
         return "todas"
     lo = 1 if k == 0 else cortes[k - 1] + 1
     return f"n<={cortes[0]}" if k == 0 else (f"{lo}-{cortes[k]}" if k < len(cortes) else f"n>={lo}")
-
 
 def main():
     linhas = list(csv.DictReader((PIL / "execucoes.csv").open()))
@@ -167,7 +160,6 @@ def main():
                  ("categoria unica", [])]
     regras = [("p90", 0.90), ("p95", 0.95), ("p99", 0.99), ("max", 1.0), ("1,5 x max", None)]
 
-    # ---------------- parte 1 ----------------
     out("\n" + "=" * 100)
     out(f" PARTE 1: LIMITE DE GERACOES (curvas cortadas em {T:.0f} s)")
     out("=" * 100)
@@ -188,7 +180,7 @@ def main():
                 for k in range(ncat):
                     g = [x.ger_ultima_ate(T) for x in grupos[k]]
                     if not g or max(g) == 0:
-                        caps[k] = None          # sem melhoras dentro do corte: sem limite
+                        caps[k] = None
                         continue
                     caps[k] = math.ceil(1.5 * max(g)) if q is None else quantil(g, q)
                 perdem = soma = mx = 0
@@ -204,7 +196,6 @@ def main():
                 cs = " / ".join("-" if caps[k] is None else str(caps[k]) for k in range(ncat))
                 out(f"    {rn:<10}{cs:<44}{perdem:>8}{soma:>12}{mx:>6}{100 * (1 - novo / base):>9.1f}%")
 
-    # ---------------- parte 2 ----------------
     out("\n" + "=" * 100)
     out(f" PARTE 2: MAIS TEMPO (execucoes que chegaram a {T:.0f} s sem atingir o alvo)")
     out("=" * 100)
@@ -227,7 +218,6 @@ def main():
         out(f"    maiores ganhos de {T:.0f} s para 1800 s (media das sementes): " +
             "; ".join(f"{i} (n={n}) {st.mean(v):.1f}" for (c, i, n), v in top))
 
-    # ---------------- referencia: geracoes por segundo ----------------
     out("\n" + "=" * 100)
     out(" REFERENCIA: geracoes por segundo (execucoes paradas por tempo), por faixa de n")
     out("=" * 100)
@@ -241,7 +231,6 @@ def main():
     (PIL / "relatorio.txt").write_text("\n".join(saida) + "\n")
     print(f"\nrelatorio gravado em {PIL.relative_to(RAIZ)}/relatorio.txt")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

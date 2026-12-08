@@ -1,23 +1,11 @@
 #!/usr/bin/env bash
 ###############################################################################
-# run_experiment.sh: bateria de experimentos do BRKGA-MP(-IPR) no PDR2F.
-# OBSOLETO (12/11/2026): a bateria final usa scripts/bateria.sh. Este script
-# fica so' como referencia de baterias exploratorias.
+# run_experiment.sh: baterias exploratorias do BRKGA-MP e do BRKGA-MP-IPR.
 #
-# Roda o main_complete para cada combinacao de instancia, decodificador e
-# semente, acumulando um CSV unico. Respeita o protocolo do artigo do VNS:
-#
-#   - limite de tempo por FAIXA DE TAMANHO (o main_complete cuida disso);
-#   - 10 execucoes nas classes sinteticas (random, wireless-networks,
-#     random_cubic) e 1 nas reais (geoinstances, harwell-boeing);
-#   - uma unica thread por execucao.
-#
-# E' RETOMAVEL: cada execucao ja' presente no CSV de saida e' pulada, de modo
-# que a bateria pode ser interrompida e recomecada sem perder trabalho.
-#
-# E' PARALELA por instancia, nao por thread: cada processo roda com uma
-# thread, o que preserva a comparabilidade com o artigo, e varios processos
-# rodam ao mesmo tempo.
+# Executa o main_complete para cada combinacao de instancia, decodificador e
+# semente, acumulando os resultados em um unico CSV. Cada processo usa uma
+# thread, e varios processos rodam em paralelo. Execucoes ja' presentes no
+# CSV de saida sao puladas.
 #
 # Uso:
 #   ./scripts/run_experiment.sh [opcoes]
@@ -32,17 +20,11 @@
 #   -j <n>     processos em paralelo          [nucleos fisicos - 1]
 #   -w <n>     solucoes gulosas no warm start [0]
 #   -o <arq>   CSV de saida                   [results/bateria.csv]
-#   -t <s>     forca um limite de tempo       [faixa do protocolo]
-#   -g <n>     limite de geracoes             [0 = so' tempo]
-#   -n         simulacao: lista o que seria executado e termina
+#   -t <s>     limite de tempo                [padrao do main_complete]
+#   -g <n>     limite de geracoes             [0 = apenas tempo]
+#   -n         lista o que seria executado e termina
 #
-# Exemplos:
-#   # bateria completa do BRKGA-MP-IPR, os dois decodificadores
-#   ./scripts/run_experiment.sh -c configs/brkga-mp-ipr/dev_threshold.conf \
-#                               -p configs/brkga-mp-ipr/dev_perm.conf \
-#                               -o results/mp-ipr.csv
-#
-#   # teste rapido: uma classe, tempo curto, poucas sementes
+# Exemplo:
 #   ./scripts/run_experiment.sh -C random -t 10 -o /tmp/teste.csv
 ###############################################################################
 
@@ -53,15 +35,10 @@ cd "$RAIZ"
 
 CONFIG_THRESHOLD="configs/brkga-mp-ipr/dev_threshold.conf"
 CONFIG_PERM="configs/brkga-mp-ipr/final_perm.conf"
-# Desenho experimental (02/11/2026): apenas o decodificador por permutacao.
 DECODERS="permutation"
 CLASSES="random wireless-networks geoinstances harwell-boeing random_cubic"
 FILTRO="*"
 EXCLUIR="irace/treino.txt"
-# Paralelismo padrao: NUCLEOS FISICOS menos 1, e nao threads logicas. Com
-# SMT, dois processos no mesmo nucleo fisico dividem o nucleo, e cada um faz
-# menos trabalho dentro do limite de tempo -- o que penalizaria o BRKGA na
-# comparacao com o VNS, que rodou um processo por nucleo.
 FISICOS=$(lscpu -p=Core,Socket 2>/dev/null | grep -v "^#" | sort -u | wc -l)
 [ "${FISICOS:-0}" -gt 0 ] || FISICOS=$(nproc 2>/dev/null || echo 2)
 JOBS=$(( FISICOS - 1 ))
@@ -93,14 +70,9 @@ done
 
 [ -x ./main_complete ] || { echo "ERRO: ./main_complete nao encontrado. Rode 'make'." >&2; exit 1; }
 
-# As duplicatas gn-* das geoinstances NAO sao executadas: sao copias byte a
-# byte das instancias de mesmo nome sem o prefixo, confirmado pelo artigo, que
-# usa 168 e nao 258.
+# Ignora as duplicatas gn-* das geoinstances.
 nao_e_duplicata() { case "$(basename "$1")" in gn-*) return 1 ;; *) return 0 ;; esac; }
 
-# Instancias usadas na calibracao do irace NAO entram na bateria: reportar
-# resultado numa instancia usada para calibrar daria um numero otimista
-# (over-tuning). A comparacao e' pelo nome do arquivo, independente do caminho.
 TREINO=""
 if [ "$EXCLUIR" != "none" ]; then
     [ -f "$EXCLUIR" ] || { echo "ERRO: lista de treino '$EXCLUIR' nao encontrada (use -X none para nao excluir)." >&2; exit 1; }
@@ -108,10 +80,7 @@ if [ "$EXCLUIR" != "none" ]; then
 fi
 e_de_treino() { [ -n "$TREINO" ] && grep -qxF "$(basename "$1")" <<< "$TREINO"; }
 
-# Numero de execucoes por instancia (cenario B, decidido em 02/11/2026).
-# O artigo do VNS roda 10 vezes as classes sinteticas e 1 vez as reais.
-# Classes acrescentadas seguem a mesma regra: random_cubic e' sintetica (10)
-# e harwell-boeing e' real (1).
+# Numero de execucoes por instancia: 10 nas classes sinteticas e 1 nas reais.
 sementes_da_classe() {
     case "$1" in
         random|wireless-networks|random_cubic) echo 10 ;;
@@ -121,24 +90,17 @@ sementes_da_classe() {
 }
 
 mkdir -p "$(dirname "$OUTPUT")"
-# Na simulacao (-n) nada e' escrito em disco: o CSV so' e' criado quando
-# ha execucao de verdade.
 [ "$DRY_RUN" -eq 1 ] || [ -s "$OUTPUT" ] || ./main_complete --header > "$OUTPUT"
 
-# Chaves ja' presentes no CSV, para a retomada.
 JA_FEITAS=$(mktemp); trap 'rm -f "$JA_FEITAS"' EXIT
 [ -f "$OUTPUT" ] && awk -F, 'NR>1 {print $1"|"$5"|"$6"|"$8}' "$OUTPUT" | sort -u > "$JA_FEITAS"
 
-# O rotulo do algoritmo vem do config, como no main_complete.
+# Nome do algoritmo definido pelo arquivo de configuracao.
 algoritmo_do_config() {
     local intervalo
     intervalo=$(awk '/^ipr_interval/ {print $2}' "$1")
     [ "${intervalo:-0}" = "0" ] && echo "brkga-mp" || echo "brkga-mp-ipr"
 }
-
-###############################################################################
-# Monta a lista de execucoes
-###############################################################################
 
 TAREFAS=$(mktemp); trap 'rm -f "$JA_FEITAS" "$TAREFAS"' EXIT
 total=0; puladas=0; excluidas=0
@@ -191,10 +153,6 @@ if [ "$DRY_RUN" -eq 1 ]; then
 fi
 [ "$total" -eq 0 ] && { echo "Nada a fazer."; exit 0; }
 
-###############################################################################
-# Execucao
-###############################################################################
-
 executa_uma() {
     IFS=$'\t' read -r instancia config decoder semente <<< "$1"
 
@@ -211,13 +169,11 @@ executa_uma() {
         return
     fi
 
-    # A linha tem 29 campos; qualquer coisa diferente nao entra no CSV.
     if [ "$(echo "$linha" | awk -F, '{print NF}')" -ne 29 ]; then
         echo "SAIDA INESPERADA: $(basename "$instancia" .txt) $decoder semente $semente" >&2
         return
     fi
 
-    # flock serializa a escrita entre os processos paralelos.
     ( flock 9; printf '%s\n' "$linha" >> "$OUTPUT" ) 9> "$OUTPUT.lock"
     echo "$linha" | awk -F, '{printf "  %-26s %-12s s=%-3s peso %-6s %6.1fs\n", $1, $6, $8, $9, $16}'
 }
@@ -225,7 +181,6 @@ export -f executa_uma
 export OUTPUT FORCE_TIME GENERATIONS WARMSTART
 
 inicio=$(date +%s)
-# shellcheck disable=SC2016
 cat "$TAREFAS" | xargs -d '\n' -P "$JOBS" -I{} bash -c 'executa_uma "{}"'
 fim=$(date +%s)
 

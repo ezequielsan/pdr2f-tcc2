@@ -28,14 +28,13 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import dados    # noqa: E402
-import estilo   # noqa: E402
+import dados
+import estilo
 
 CONV = dados.RAIZ / "results" / "bateria_tempo_otimo" / "convergencia"
 INSTANCIAS = ["cubic_800", "young1c", "bcspwr10", "chapel-hill"]
 INSTANTES = [0.1, 1, 10, 60, 300, 600]
-GRADE = np.logspace(-2, np.log10(600), 400)   # 0,01 s a 600 s
-
+GRADE = np.logspace(-2, np.log10(600), 400)
 
 def curva(arq):
     """Peso da melhor solucao em cada ponto da GRADE (escada)."""
@@ -46,10 +45,7 @@ def curva(arq):
     y = np.where(idx >= 0, w[np.clip(idx, 0, None)], np.nan)
     return y
 
-
 def main():
-    # Antes do primeiro registro de uma semente a curva nao existe (NaN);
-    # as medianas nesses pontos ficam vazias, o que e' o comportamento desejado.
     warnings.filterwarnings("ignore", category=RuntimeWarning)
     pli = dados.pli_teste().set_index("Instance")
     bat = dados.execucoes()
@@ -92,7 +88,6 @@ def main():
         ax.set_ylabel("Peso da melhor solução")
         estilo.salva(fig, ax, dados.FIGURAS / f"conv_{inst}.pdf", legenda="lower left")
     print("\nFiguras gravadas em results/figuras/conv_<instancia>.pdf")
-
 
 if __name__ == "__main__":
     main()

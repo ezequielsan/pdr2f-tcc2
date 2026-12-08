@@ -30,7 +30,6 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 SAIDA_PLI = RAIZ / "pli" / "integer_linear_program" / "output"
 
-
 def carrega_pli():
     dados = {}
     for caminho in SAIDA_PLI.glob("*/*.csv"):
@@ -40,7 +39,6 @@ def carrega_pli():
                 linha["classe"] = classe
                 dados[linha["G"]] = linha
     return dados
-
 
 def main():
     if len(sys.argv) != 2:
@@ -103,7 +101,6 @@ def main():
 
     print("\nOK: todas as solucoes do guloso sao viaveis e nenhuma fica abaixo do otimo.")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

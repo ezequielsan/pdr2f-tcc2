@@ -34,8 +34,6 @@ PDR2F_Instance::PDR2F_Instance(const std::string& filename):
         (std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>()
     );
 
-    // As linhas nao vazias sao os vertices. Uma linha so' com separadores
-    // conta como vazia.
     std::vector<std::pair<std::size_t, std::size_t>> lines;
     for(std::size_t i = 0; i < data.size(); ) {
         std::size_t j = data.find('\n', i);
@@ -55,10 +53,6 @@ PDR2F_Instance::PDR2F_Instance(const std::string& filename):
     num_nodes = static_cast<unsigned>(lines.size());
     adj.assign(num_nodes, std::vector<unsigned>());
 
-    // Percorre apenas o triangulo SUPERIOR (col > v): isso ignora a diagonal
-    // e evita inserir a mesma aresta duas vezes, exatamente como o pli.jl.
-    // As colunas sao contadas ate' o fim da linha para validar se a matriz e'
-    // quadrada.
     for(unsigned v = 0; v < num_nodes; ++v) {
         const char* p = data.data() + lines[v].first;
         const char* const end = data.data() + lines[v].second;
@@ -71,10 +65,6 @@ PDR2F_Instance::PDR2F_Instance(const std::string& filename):
             const char* const token = p;
             while(p != end && !is_separator(*p)) ++p;
 
-            // A guarda col < num_nodes e' obrigatoria: se a linha tiver MAIS
-            // de n valores, col passa do fim de adj e o acesso a adj[col]
-            // seria fora dos limites. Aqui a contagem continua (para que a
-            // mensagem de erro abaixo informe o total real), mas sem indexar.
             if(col < num_nodes && col > v && is_nonzero(token, p)) {
                 adj[v].push_back(col);
                 adj[col].push_back(v);
@@ -91,7 +81,6 @@ PDR2F_Instance::PDR2F_Instance(const std::string& filename):
             );
     }
 
-    // Cada lista recebeu vizinhos da propria linha e das linhas anteriores.
     for(auto& list : adj)
         std::sort(list.begin(), list.end());
 }

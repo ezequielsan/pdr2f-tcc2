@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # target-runner-falso-empates: como o target-runner-falso, mas devolve PESOS INTEIROS
-# (custo = peso, como na 3a calibracao): empates exatos sao frequentes.
+# (custo = peso, como na calibracao): empates exatos sao frequentes.
 # Avaliador SINTETICO para simular a cobertura de
 # instancias do irace. NAO executa o BRKGA; devolve um custo em milissegundos.
 #
@@ -29,8 +29,6 @@ function h(s,   i, x) { x = 7; for(i = 1; i <= length(s); ++i) x = (x * 31 + ind
     srand(sem * 7919 + h(id))
     ruido = (rand() + rand() + rand() - 1.5)
     facil = (h(arq) % 10) < 6
-    # Faceis: quase todas atingem o otimo (50); configuracoes ruins as vezes
-    # ficam 1 acima. Dificeis: peso inteiro proximo de 100, com ruido.
     if(facil) custo = 50 + (rand() < 0.08 * q ? 1 : 0)
     else      custo = int(100 + 2 * q + 1.5 * ruido + 0.5)
     printf "%d\n", custo

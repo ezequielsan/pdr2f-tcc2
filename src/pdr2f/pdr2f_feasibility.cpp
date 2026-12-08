@@ -14,10 +14,6 @@ PDR2F_Violation check_feasibility(const PDR2F_Instance& instance,
         if(f[v] > 3)
             return PDR2F_Violation{PDR2F_Violation::INVALID_LABEL, v};
 
-    // num_protectors[v] = |PN(v)| = quantos vizinhos de v tem rotulo >= 2.
-    // Guardar a CONTAGEM, e nao o conjunto, basta: a Condicao 2 precisa saber
-    // apenas se o protetor de w e' unico, e nesse caso, se v e' vizinho de w
-    // com f(v) >= 2, o unico protetor de w e' necessariamente v.
     std::vector<unsigned> num_protectors(n, 0);
     for(unsigned v = 0; v < n; ++v) {
         if(f[v] < 2) continue;
@@ -25,14 +21,10 @@ PDR2F_Violation check_feasibility(const PDR2F_Instance& instance,
             ++num_protectors[u];
     }
 
-    // Condicao 1: todo rotulo 0 precisa de ao menos um protetor.
     for(unsigned v = 0; v < n; ++v)
         if(f[v] == 0 && num_protectors[v] == 0)
             return PDR2F_Violation{PDR2F_Violation::UNPROTECTED_ZERO, v};
 
-    // Condicao 2: um rotulo 2 nao pode ser protetor exclusivo de dois
-    // vizinhos de rotulo 0. Como f[v] = 2 >= 2, todo vizinho w com
-    // num_protectors[w] == 1 tem v como seu unico protetor.
     for(unsigned v = 0; v < n; ++v) {
         if(f[v] != 2) continue;
 

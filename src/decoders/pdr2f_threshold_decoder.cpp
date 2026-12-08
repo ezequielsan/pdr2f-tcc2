@@ -10,16 +10,12 @@ void repair_threshold(const PDR2F_Instance& instance, std::vector<unsigned>& f)
 {
     const unsigned n = instance.num_nodes;
 
-    // num_prot[v] = quantos vizinhos de v tem rotulo >= 2.
     std::vector<unsigned> num_prot(n, 0);
     for(unsigned v = 0; v < n; ++v) {
         if(f[v] < 2) continue;
         for(const unsigned u : instance.adj[v]) ++num_prot[u];
     }
 
-    // ---- Regra 1: rotulo 0 sem protetor ----------------------------------
-    // A promocao a 3 propaga: os vizinhos de v ganham um protetor, o que pode
-    // resolver de antemao outros vertices da varredura.
     for(unsigned v = 0; v < n; ++v) {
         if(f[v] != 0 || num_prot[v] > 0) continue;
 
@@ -27,15 +23,10 @@ void repair_threshold(const PDR2F_Instance& instance, std::vector<unsigned>& f)
             f[v] = 3;
             for(const unsigned u : instance.adj[v]) ++num_prot[u];
         } else {
-            f[v] = 1;   // rotulo 1 nao protege ninguem; num_prot nao muda
+            f[v] = 1;
         }
     }
 
-    // ---- Regra 2: rotulo 2 sobrecarregado --------------------------------
-    // A Regra 1 cria apenas rotulos 1 e 3, nunca 2, logo o conjunto dos
-    // rotulos 2 e' o mesmo da decodificacao. E promover v de 2 para 3 nao
-    // altera num_prot (ambos sao >= 2), de modo que uma unica varredura
-    // basta: nenhuma promocao pode criar uma nova violacao da Regra 2.
     for(unsigned v = 0; v < n; ++v) {
         if(f[v] != 2) continue;
 

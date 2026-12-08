@@ -1,24 +1,20 @@
 #!/usr/bin/env bash
 ###############################################################################
-# valida_finalistas.sh: valida as configuracoes finalistas do irace em TODAS
-# as instancias de treino.
+# valida_finalistas.sh: avalia as configuracoes finalistas do irace em todas
+# as 86 instancias de treino.
 #
-# O irace usou so' parte das 86 instancias de treino (16 no BRKGA-MP-IPR, 20
-# no BRKGA-MP). Esta etapa roda as finalistas de cada braco (o bloco "Best
-# configurations as commandlines" do irace.log) em todas as 86, com varias
-# sementes, nas mesmas condicoes da calibracao: 120 s, parada no alvo, 1 thread.
-# As instancias de teste continuam intocadas.
-#
-# A regra de escolha e' fixada ANTES de ver os resultados (analisa_validacao.py):
-# para cada par instancia x semente, as finalistas sao ordenadas pelo custo do
-# irace (desde a 3a calibracao, o PESO); vence a de menor rank medio.
+# Executa as finalistas de cada metodo (bloco "Best configurations as
+# commandlines" do irace.log) com varias sementes, nas mesmas condicoes da
+# calibracao: 120 s, parada no alvo e 1 thread. A escolha da configuracao
+# final e' feita por analisa_validacao.py: em cada par instancia x semente, as
+# finalistas sao ordenadas pelo peso, e vence a de menor rank medio.
 #
 # Uso (a partir da raiz do repositorio):
-#   ./irace/valida_finalistas.sh            os dois bracos, 2 sementes
-#   ./irace/valida_finalistas.sh -n         simulacao: lista as tarefas
+#   ./irace/valida_finalistas.sh            os dois metodos, 2 sementes
+#   ./irace/valida_finalistas.sh -n         lista as tarefas sem executar
 #   ./irace/valida_finalistas.sh -s 3       3 sementes
 #
-# E' RETOMAVEL: execucoes ja' gravadas em validacao/execucoes.csv sao puladas.
+# Execucoes ja' gravadas em validacao/execucoes.csv sao puladas.
 ###############################################################################
 
 set -euo pipefail
@@ -47,8 +43,8 @@ done
 [ -s "$ALVOS" ]    || { echo "ERRO: $ALVOS ausente" >&2; exit 1; }
 mkdir -p "$SAIDA_DIR/configs"
 
-# --- configuracoes finalistas: do irace.log para arquivos .conf ------------
-monta_config() {   # $1 = base, $2 = saida, resto = pares chave valor
+# Gera o arquivo .conf de uma finalista a partir da configuracao-base.
+monta_config() {
     local base="$1" saida="$2"; shift 2
     local pares=""
     while [ $# -gt 0 ]; do pares+="$1=$2;"; shift 2; done
@@ -63,7 +59,6 @@ LISTA_CONFIGS=""
 for b in ipr mp; do
     LOG="exec-$b/irace.log"
     [ -s "$LOG" ] || { echo "ERRO: $LOG ausente" >&2; exit 1; }
-    # Linhas "ID chave valor ..." depois do cabecalho, ate' a primeira linha vazia.
     while read -r linha; do
         set -- $linha
         id="$1"; shift
@@ -76,9 +71,6 @@ done
 echo "finalistas:"
 echo "$LISTA_CONFIGS" | awk 'NF {printf "  %-4s %s\n", $1, $2}'
 
-# --- tarefas: braco x finalista x instancia x semente ----------------------
-# Ordenadas da maior instancia para a menor: as longas comecam primeiro e a
-# fila termina com as curtas, o que aproveita melhor os processos.
 TAREFAS="$SAIDA_DIR/tarefas.txt"
 : > "$TAREFAS"
 FEITAS="$SAIDA_DIR/.feitas"
@@ -118,7 +110,6 @@ executa() {
                        --seed "$s" --maxtime "$TEMPO" --target "$alvo" \
                        --threads 1 --quiet 2>/dev/null | tail -1)
     [ "$(echo "$linha" | awk -F, '{print NF}')" = 29 ] || { echo "FALHOU: $b $id $(basename "$arq") $s" >&2; return 0; }
-    # Custo = peso, o mesmo da 3a calibracao (ver irace/target-runner).
     custo=$(echo "$linha" | cut -d, -f9)
     ( flock 9; echo "$b,$id,$custo,$linha" >> "$SAIDA" ) 9> "$SAIDA.lock"
 }

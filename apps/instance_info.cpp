@@ -35,7 +35,6 @@ int main(int argc, char* argv[]) {
     for(int i = 1; i < argc; ++i) {
         const std::string path(argv[i]);
 
-        // Nome da instancia: basename sem a extensao, como no CSV do PLI.
         const std::size_t slash = path.find_last_of("/\\");
         std::string name = (slash == std::string::npos)
                          ? path : path.substr(slash + 1);
@@ -56,7 +55,6 @@ int main(int argc, char* argv[]) {
                 if(d == 0) ++isolated;
             }
 
-            // Mesma definicao do PLI: 2m / (n(n-1)).
             const double n = instance.num_nodes;
             const double density = (instance.num_nodes > 1)
                 ? (2.0 * instance.num_edges) / (n * (n - 1.0))

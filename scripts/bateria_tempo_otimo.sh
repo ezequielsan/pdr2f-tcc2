@@ -1,37 +1,24 @@
 #!/usr/bin/env bash
 ###############################################################################
-# bateria_tempo_otimo.sh: VARIANTE da bateria final com apenas dois criterios
-# de parada, para comparacao com o protocolo principal (scripts/bateria.sh):
+# bateria_tempo_otimo.sh: bateria do BRKGA-MP e do BRKGA-MP-IPR nas 201
+# instancias de teste, com dois criterios de parada:
 #
-#   1. 600 s de tempo REAL;
-#   2. otimo PROVADO PELO PLI atingido (status OPTIMAL em
-#      results/baseline/alvos.csv). O limite inferior ceil(2n/3) das cubicas
-#      NAO e' usado como alvo, porque nao e' um otimo provado pelo PLI.
+#   1. 600 s de tempo real;
+#   2. otimo provado pelo PLI (status OPTIMAL em results/baseline/alvos.csv).
 #
-# SEM limite de geracoes. O resto e' igual a' bateria principal: as 201
-# instancias de teste, as configuracoes finais do irace, 10 sementes (0 a 9)
-# nos dois bracos, 1 thread por execucao, sem warm start, curva de
-# convergencia gravada.
+# Usa as configuracoes finais do irace, 10 sementes (0 a 9) nos dois metodos,
+# 1 thread por execucao, sem warm start, e grava a curva de convergencia.
 #
-# Saidas SEPARADAS da bateria principal:
+# Saidas:
 #   results/bateria_tempo_otimo/execucoes.csv
-#   results/bateria_tempo_otimo/convergencia/<braco>/<instancia>_s<semente>.csv
-#
-# INDEPENDENCIA: esta variante NAO le nada da bateria principal
-# (results/bateria/): todas as 4020 execucoes rodam do zero. As unicas
-# entradas sao as do protocolo, anteriores a' bateria: as instancias, a
-# divisao treino/teste (irace/treino.txt), os otimos do PLI
-# (results/baseline/alvos.csv) e as configuracoes finais do irace.
-#
-# SEQUENCIAL: por padrao roda 1 execucao por vez (1 processo, 1 thread),
-# sem paralelismo, como no artigo do VNS.
+#   results/bateria_tempo_otimo/convergencia/<metodo>/<instancia>_s<semente>.csv
 #
 # Uso (a partir da raiz):
-#   ./scripts/bateria_tempo_otimo.sh -n        simulacao: conta as tarefas
-#   ./scripts/bateria_tempo_otimo.sh           roda (sequencial)
+#   ./scripts/bateria_tempo_otimo.sh -n        lista as tarefas sem executar
+#   ./scripts/bateria_tempo_otimo.sh           executa (uma execucao por vez)
 #   -j N   numero de processos simultaneos (padrao 1)
 #
-# RETOMAVEL: execucoes ja' gravadas na saida desta variante sao puladas.
+# Execucoes ja' gravadas sao puladas.
 ###############################################################################
 
 set -euo pipefail
@@ -64,7 +51,6 @@ for f in "$ALVOS" "$TREINO" "$CONFIG_MP" "$CONFIG_IPR"; do
 done
 mkdir -p "$SAIDA_DIR/convergencia/brkga-mp" "$SAIDA_DIR/convergencia/brkga-mp-ipr"
 
-# Execucoes ja' feitas nesta variante: Instance|Algorithm|Seed.
 FEITAS="$SAIDA_DIR/.feitas"
 if [ -s "$SAIDA" ]; then
     awk -F, 'NR > 1 { print $1 "|" $5 "|" $8 }' "$SAIDA" | sort -u > "$FEITAS"
@@ -74,8 +60,6 @@ fi
 NOMES_TREINO="$SAIDA_DIR/.treino"
 sed 's#.*/##; s#\.txt$##' "$TREINO" | sort -u > "$NOMES_TREINO"
 
-# Tarefas: instancias sem otimo do PLI primeiro (rodam o tempo todo), depois
-# as maiores primeiro.
 TAREFAS="$SAIDA_DIR/tarefas.txt"
 : > "$TAREFAS"
 NINST=0

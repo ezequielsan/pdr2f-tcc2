@@ -1,25 +1,22 @@
 #!/usr/bin/env bash
 ###############################################################################
-# piloto.sh: piloto que define as categorias de tamanho e o limite de geracoes
-# de cada categoria, por braco.
+# piloto.sh: execucao piloto nas 86 instancias de treino, usada para definir
+# as categorias de tamanho e o limite de geracoes de cada categoria.
 #
-# Roda as configuracoes FINAIS dos dois bracos nas 86 instancias de TREINO
-# (irace/treino.txt; o teste continua intocado), com:
-#   - 5 sementes (0 a 4),
-#   - ate' 1800 s por execucao (3x o limite da bateria),
-#   - parada no alvo (otimo provado ou limite das cubicas),
-#   - SEM limite de geracoes,
-#   - curva de convergencia gravada (uma linha a cada melhora).
+#   - configuracoes finais dos dois metodos;
+#   - 5 sementes (0 a 4);
+#   - ate' 1800 s por execucao, com parada no alvo;
+#   - sem limite de geracoes;
+#   - grava a curva de convergencia.
 #
-# As curvas cortadas em 600 s dao o limite de geracoes por categoria; ate'
-# 1800 s, mostram quanto se ganharia com mais tempo (scripts/analisa_piloto.py).
+# A analise e' feita por scripts/analisa_piloto.py.
 #
 # Uso (a partir da raiz):
-#   ./scripts/piloto.sh          roda (pior caso ~72 h; estimativa ~26 h)
-#   ./scripts/piloto.sh -n       simulacao: lista as tarefas
+#   ./scripts/piloto.sh          executa
+#   ./scripts/piloto.sh -n       lista as tarefas sem executar
 #   ./scripts/piloto.sh -s 2     2 sementes   | -t 600: outro limite | -j 4: processos
 #
-# RETOMAVEL: execucoes ja' gravadas em results/piloto/execucoes.csv sao puladas.
+# Execucoes ja' gravadas em results/piloto/execucoes.csv sao puladas.
 ###############################################################################
 
 set -euo pipefail
@@ -54,7 +51,6 @@ for f in "$ALVOS" "$TREINO" "$CONFIG_MP" "$CONFIG_IPR"; do
 done
 mkdir -p "$SAIDA_DIR/convergencia/brkga-mp" "$SAIDA_DIR/convergencia/brkga-mp-ipr"
 
-# Execucoes ja' feitas: Instance|Algorithm|Seed (campos 1, 5 e 8 do CSV).
 FEITAS="$SAIDA_DIR/.feitas"
 if [ -s "$SAIDA" ]; then
     awk -F, 'NR > 1 { print $1 "|" $5 "|" $8 }' "$SAIDA" | sort -u > "$FEITAS"
@@ -62,8 +58,6 @@ else
     : > "$FEITAS"
 fi
 
-# Tarefas: prioridade 0 para as instancias sem otimo provado (rodam o tempo
-# todo), depois as maiores primeiro; as curtas ficam no fim da fila.
 TAREFAS="$SAIDA_DIR/tarefas.txt"
 : > "$TAREFAS"
 while read -r inst; do

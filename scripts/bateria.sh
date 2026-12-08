@@ -1,27 +1,22 @@
 #!/usr/bin/env bash
 ###############################################################################
-# bateria.sh: bateria FINAL do TCC 2 -- BRKGA-MP x BRKGA-MP-IPR nas instancias
-# de TESTE (as 287 com alvo/baseline em results/baseline/alvos.csv menos as 86
-# de treino em irace/treino.txt = 201 instancias).
+# bateria.sh: bateria do BRKGA-MP e do BRKGA-MP-IPR nas 201 instancias de
+# teste, com tres criterios de parada.
 #
-# Protocolo (claude/protocolo_experimental_fechado.md e piloto de 11/2026):
-#   - configuracoes finais do irace (configs/<braco>/final_perm.conf),
-#   - 10 sementes (0 a 9), AS MESMAS nos dois bracos,
-#   - 1 thread por execucao, sem warm start,
-#   - para no PRIMEIRO destes eventos:
-#       1. 600 s de tempo REAL (relogio de parede, robusto aos saltos do relogio),
-#       2. alvo atingido (otimo provado pelo PLI ou ceil(2n/3) das cubicas),
-#       3. limite de geracoes da categoria de tamanho (configs/
-#          limites_geracoes.csv, definido no piloto: regra 1,5 x maximo),
-#   - curva de convergencia gravada (uma linha a cada melhora).
+#   - configuracoes finais do irace (configs/<metodo>/final_perm.conf);
+#   - 10 sementes (0 a 9), as mesmas nos dois metodos;
+#   - 1 thread por execucao, sem warm start;
+#   - parada em 600 s de tempo real, ao atingir o alvo da instancia
+#     (results/baseline/alvos.csv) ou no limite de geracoes da categoria de
+#     tamanho (configs/limites_geracoes.csv);
+#   - grava a curva de convergencia.
 #
 # Uso (a partir da raiz):
-#   ./scripts/bateria.sh          roda
-#   ./scripts/bateria.sh -n       simulacao: conta e lista as tarefas
-#   ./scripts/bateria.sh -j 4     outro numero de processos (padrao 6)
+#   ./scripts/bateria.sh          executa
+#   ./scripts/bateria.sh -n       lista as tarefas sem executar
+#   ./scripts/bateria.sh -j 4     numero de processos (padrao 6)
 #
-# RETOMAVEL: execucoes ja' gravadas em results/bateria/execucoes.csv sao
-# puladas; se a maquina desligar, basta rodar de novo.
+# Execucoes ja' gravadas em results/bateria/execucoes.csv sao puladas.
 ###############################################################################
 
 set -euo pipefail
@@ -62,7 +57,6 @@ limite() {
          END { if (!achou) exit 1 }' "$LIMITES"
 }
 
-# Execucoes ja' feitas: Instance|Algorithm|Seed (campos 1, 5 e 8 do CSV).
 FEITAS="$SAIDA_DIR/.feitas"
 if [ -s "$SAIDA" ]; then
     awk -F, 'NR > 1 { print $1 "|" $5 "|" $8 }' "$SAIDA" | sort -u > "$FEITAS"
@@ -70,13 +64,9 @@ else
     : > "$FEITAS"
 fi
 
-# Instancias de treino, so' o nome (para exclui-las).
 NOMES_TREINO="$SAIDA_DIR/.treino"
 sed 's#.*/##; s#\.txt$##' "$TREINO" | sort -u > "$NOMES_TREINO"
 
-# Tarefas: prioridade 0 para as instancias sem otimo provado (rodam o tempo
-# todo), depois as maiores primeiro; as curtas ficam no fim da fila, o que
-# equilibra os processos no final.
 TAREFAS="$SAIDA_DIR/tarefas.txt"
 : > "$TAREFAS"
 NINST=0

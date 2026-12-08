@@ -24,11 +24,9 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 BASELINE = RAIZ / "results" / "baseline"
 
-
 def carrega(caminho, chave="Instance"):
     with open(caminho) as fh:
         return {linha[chave]: linha for linha in csv.DictReader(fh)}
-
 
 def main():
     if len(sys.argv) != 2:
@@ -45,11 +43,9 @@ def main():
         print("CSV vazio.")
         return 1
 
-    # ---- corretude -------------------------------------------------------
     inviaveis = [r for r in execucoes if r["Feasible"] != "yes"]
     abaixo = []
 
-    # ---- melhor de cada (instancia, braco) -------------------------------
     melhor = {}
     for r in execucoes:
         chave = (r["Instance"], r["Algorithm"], r["Decoder"], r["Reduction"])
@@ -74,7 +70,6 @@ def main():
         a, d, red = braco
         return f"{a}/{d}" + ("" if red == "yes" else " (sem reducao)")
 
-    # ---- 1. gap em relacao ao otimo do PLI -------------------------------
     print("\n" + "=" * 78)
     print(" GAP MEDIO EM RELACAO AO OTIMO DO PLI (instancias com otimo provado)")
     print("=" * 78)
@@ -101,7 +96,6 @@ def main():
         print(linha)
         print(f"{'  -> media geral':<34}{'':>6}{statistics.mean(todos):>14.1f}%")
 
-    # ---- 2. comparacao com o VNS ----------------------------------------
     print("\n" + "=" * 78)
     print(" COMPARACAO COM O VNS (melhor contra melhor, k = 2)")
     print("=" * 78)
@@ -126,7 +120,6 @@ def main():
               f"{perde:>8}{statistics.mean(nossos):>13.2f}"
               f"{statistics.mean(deles):>11.2f}")
 
-    # ---- 3. instancias resolvidas no otimo ------------------------------
     print("\n" + "=" * 78)
     print(" INSTANCIAS RESOLVIDAS NO OTIMO")
     print("=" * 78)
@@ -137,7 +130,6 @@ def main():
         otimas = sum(1 for g in todos if abs(g) < 1e-9)
         print(f"  {rotulo(braco):<40}{otimas:>5} de {len(todos)}")
 
-    # ---- fecho -----------------------------------------------------------
     if inviaveis or abaixo:
         print("\nFALHA de corretude:")
         for r in inviaveis[:10]:
@@ -149,7 +141,6 @@ def main():
 
     print("\nOK: todas as solucoes viaveis e nenhuma abaixo do otimo provado.")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

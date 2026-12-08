@@ -1,32 +1,11 @@
 /*******************************************************************************
  * pdr2f_brkga_decoder.hpp: adaptador dos decodificadores para a API
- * BRKGA-MP-IPR.
+ * BRKGA-MP-IPR, que exige o metodo decode(chromosome, rewrite).
  *
- * A API exige do decodificador um unico metodo:
- *
- *     BRKGA::fitness_t decode(BRKGA::Chromosome& chromosome, bool rewrite)
- *
- * Como BRKGA::Chromosome e' um alias de std::vector<double> e
- * BRKGA::fitness_t e' um alias de double, este arquivo NAO precisa incluir o
- * cabecalho da API. Isso importa: incluir brkga_mp_ipr.hpp em mais de um .cpp
- * gera simbolos duplicados na ligacao, de modo que ele e' incluido em um unico
- * lugar (apps/main_*.cpp).
- *
- * SOBRE O PARAMETRO rewrite. A API o passa como true apenas na decodificacao
- * final do melhor cromossomo, permitindo que o decodificador reescreva as
- * chaves com a solucao que de fato construiu. NOS IGNORAMOS rewrite de
- * proposito: Andrade et al. (2021, secao 3.1) alertam que esse "chromosome
- * adjustment" INVALIDA o IPR, e a nossa busca local de reducao o tornaria
- * especialmente agressivo. O decodificador e' puro: le as chaves e nao as
- * altera nunca.
- *
- * THREAD-SAFETY. decode() e' chamado em paralelo pelo OpenMP. Todo o estado
- * do objeto e' de leitura, e os vetores de trabalho sao locais a cada
- * chamada, portanto o metodo e' thread-safe.
- *
- * DETERMINISMO. A mesma chave produz sempre o mesmo rotulo, e o desempate na
- * ordenacao do decodificador por permutacao usa o indice do vertice. Logo o
- * mesmo cromossomo tem sempre o mesmo fitness, como a API exige.
+ * O parametro rewrite e' ignorado: as chaves nunca sao reescritas com a
+ * solucao construida, o que preserva o funcionamento do IPR (Andrade et al.,
+ * 2021). O estado do objeto e' somente de leitura, de modo que decode() pode
+ * ser chamado em paralelo, e a decodificacao e' deterministica.
  ******************************************************************************/
 
 #ifndef PDR2F_BRKGA_DECODER_HPP_
@@ -72,7 +51,7 @@ public:
     }
 
     /// A interface que a API consome. Devolve apenas o peso.
-    double decode(std::vector<double>& chromosome, bool /* rewrite */) const {
+    double decode(std::vector<double>& chromosome, bool ) const {
         return static_cast<double>(solution(chromosome).weight);
     }
 
@@ -85,4 +64,4 @@ private:
     bool reduction;
 };
 
-#endif // PDR2F_BRKGA_DECODER_HPP_
+#endif

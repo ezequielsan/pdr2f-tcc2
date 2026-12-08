@@ -11,12 +11,12 @@
 # Uso (a partir da raiz do repositorio):  ./irace/simulacao/simula_cobertura.sh
 ###############################################################################
 set -euo pipefail
-cd "$(dirname "$0")/.."      # irace/
+cd "$(dirname "$0")/.."
 command -v irace > /dev/null || { echo "ERRO: irace nao esta no PATH" >&2; exit 1; }
 OUT="simulacao/resultado.txt"
 : > "$OUT"
 
-cenario() {   # nome orcamento opcoes...
+cenario() {
     local nome="$1" orc="$2"; shift 2
     for b in ipr mp; do
         local dir="simulacao/exec-$nome-$b"

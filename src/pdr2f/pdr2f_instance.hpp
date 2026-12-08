@@ -1,23 +1,13 @@
 /*******************************************************************************
  * pdr2f_instance.hpp: instancia do Problema da Dominacao Romana 2-Forte.
  *
- * O grafo e' lido de um arquivo com a MATRIZ DE ADJACENCIA, uma linha por
- * vertice. O contrato de leitura e' o mesmo de read_simple_graph() do pli.jl,
- * para que o PLI e o BRKGA operem sobre
- * exatamente o mesmo grafo:
- *
- *   - o numero de vertices e' o numero de linhas NAO VAZIAS;
+ * O grafo e' lido de um arquivo com a matriz de adjacencia, uma linha por
+ * vertice, com as mesmas regras de leitura do modelo de PLI (pli.jl):
+ *   - o numero de vertices e' o numero de linhas nao vazias;
  *   - qualquer valor diferente de zero representa uma aresta;
- *   - a DIAGONAL E' IGNORADA, mesmo quando contem valores nao nulos;
+ *   - a diagonal e' ignorada;
  *   - uma linha com numero de valores diferente de n e' erro;
- *   - vertices isolados (linha toda zero) sao preservados.
- *
- * As duas convencoes de diagonal presentes nas instancias deste projeto:
- *
- *   random, wireless-networks ........ diagonal 1.0, valores em ponto flutuante
- *   random_cubic, harwell-boeing,
- *   geoinstances ..................... diagonal 0,   valores inteiros
- *
+ *   - vertices isolados sao preservados.
  * Separadores aceitos: espaco, tabulacao e virgula.
  ******************************************************************************/
 
@@ -52,4 +42,4 @@ public:
     }
 };
 
-#endif // PDR2F_INSTANCE_HPP_
+#endif

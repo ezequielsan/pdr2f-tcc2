@@ -5,7 +5,7 @@ Le irace/validacao/execucoes.csv (gerado por valida_finalistas.sh).
 
 REGRA, fixada antes de ver os resultados:
   1. em cada bloco (instancia x semente), as finalistas do braco sao
-     ordenadas pelo custo do irace (coluna Cost; desde a 3a calibracao, o
+     ordenadas pelo custo do irace (coluna Cost, que e' o
      PESO), e empates recebem o rank medio;
   2. vence a finalista de MENOR RANK MEDIO sobre todos os blocos completos.
 
@@ -25,15 +25,13 @@ from pathlib import Path
 
 ARQ = Path(__file__).resolve().parent / "validacao" / "execucoes.csv"
 
-# Valores criticos q_0,05 de Nemenyi (Demsar, 2006, tabela 5a), por k.
 Q005 = {2: 1.960, 3: 2.343, 4: 2.569, 5: 2.728, 6: 2.850, 7: 2.949, 8: 3.031, 9: 3.102, 10: 3.164}
-
 
 def gammq(a, x):
     """Funcao gama incompleta superior regularizada Q(a, x)."""
     if x <= 0:
         return 1.0
-    if x < a + 1:                                   # serie
+    if x < a + 1:
         soma = termo = 1.0 / a
         ap = a
         for _ in range(1000):
@@ -43,7 +41,7 @@ def gammq(a, x):
             if abs(termo) < abs(soma) * 1e-14:
                 break
         return 1.0 - soma * math.exp(-x + a * math.log(x) - math.lgamma(a))
-    b = x + 1 - a                                   # fracao continuada
+    b = x + 1 - a
     c, d = 1e300, 1.0 / b
     h = d
     for i in range(1, 1000):
@@ -59,7 +57,6 @@ def gammq(a, x):
             break
     return math.exp(-x + a * math.log(x) - math.lgamma(a)) * h
 
-
 def ranks(valores):
     ordem = sorted(range(len(valores)), key=lambda i: valores[i])
     r = [0.0] * len(valores)
@@ -73,7 +70,6 @@ def ranks(valores):
         i = j + 1
     return r
 
-
 def main():
     if not ARQ.exists():
         print(f"{ARQ} nao existe; rode irace/valida_finalistas.sh")
@@ -85,7 +81,7 @@ def main():
 
     for braco in sorted({l["Arm"] for l in linhas}):
         L = [l for l in linhas if l["Arm"] == braco]
-        configs = list(dict.fromkeys(l["ConfigId"] for l in L))  # ordem do irace
+        configs = list(dict.fromkeys(l["ConfigId"] for l in L))
         blocos = collections.defaultdict(dict)
         info = {}
         for l in L:
@@ -109,7 +105,6 @@ def main():
         if N == 0:
             continue
 
-        # Friedman (Demsar, 2006).
         chi2 = 12 * N / (k * (k + 1)) * (sum(m * m for m in medio.values()) - k * (k + 1) ** 2 / 4)
         p = gammq((k - 1) / 2, chi2 / 2)
         cd = Q005.get(k, float("nan")) * math.sqrt(k * (k + 1) / (6 * N))
@@ -130,7 +125,6 @@ def main():
         print(f"vencedora: {vencedora} | vantagem sobre a 2a ({segunda}): {dif:.3f} "
               f"{'> CD: significativa' if dif > cd else '<= CD: NAO significativa'}")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

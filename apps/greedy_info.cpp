@@ -1,16 +1,13 @@
 /*******************************************************************************
- * greedy_info.cpp: roda o guloso em instancias e imprime os resultados em CSV.
+ * greedy_info.cpp: executa a heuristica gulosa nas instancias e imprime os
+ * resultados em CSV.
  *
- * Para cada instancia, executa o guloso com varias sementes e reporta o melhor
- * peso, a media e o pior, mais a verificacao de viabilidade. A saida alimenta
- * scripts/valida_guloso.py, que compara com os otimos do PLI.
+ * Para cada instancia, roda o guloso com varias sementes e reporta o melhor
+ * peso, a media, o pior e a viabilidade. A saida e' usada por
+ * scripts/valida_guloso.py.
  *
  * Uso:
  *   ./greedy_info [--seeds <n>] <instancia> [<instancia> ...]
- *
- * Por que isto importa para o TCC: este e' o MESMO guloso que o VNS usa como
- * construcao inicial e que a PLI usa como warm start. O gap dele em relacao ao
- * otimo mede o ponto de partida comum das tres abordagens.
  ******************************************************************************/
 
 #include "heuristics/greedy_pdr2f.hpp"

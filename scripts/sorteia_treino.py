@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """sorteia_treino.py: sorteia as instancias de TREINO do irace.
 
-Separacao entre treino e teste (02/11/2026; fracao alterada para 30% pelo
-orientador em 04/11/2026):
+Separacao entre treino e teste:
 
   - 30% das 287 instancias unicas vao para o treino (86 instancias) e os
     70% restantes (201) para a bateria final;
@@ -42,14 +41,12 @@ FRACAO = 0.30
 N_MINIMO = 30
 SEMENTE = 20261102
 
-
 def faixa(n):
     if n < 30:
         return "300 s"
     if n < 100:
         return "600 s"
     return "1200 s"
-
 
 def main():
     so_mostrar = "--mostrar" in sys.argv
@@ -66,16 +63,12 @@ def main():
 
     tamanho_classe = Counter(c for c, _, _ in instancias)
 
-    # Cota por classe pelo metodo do maior resto: parte inteira primeiro,
-    # depois as vagas restantes para as classes de maior parte fracionaria.
     exato = {c: alvo * k / total for c, k in tamanho_classe.items()}
     cota = {c: int(v) for c, v in exato.items()}
     sobra = alvo - sum(cota.values())
     for c in sorted(exato, key=lambda c: exato[c] - cota[c], reverse=True)[:sobra]:
         cota[c] += 1
 
-    # Candidatas: n >= 30, em ordem fixa (para o sorteio nao depender da ordem
-    # em que o sistema de arquivos lista os arquivos).
     candidatas = defaultdict(list)
     for classe, nome, n in sorted(instancias):
         if n >= N_MINIMO:
@@ -90,7 +83,6 @@ def main():
         for nome, n in sorted(rng.sample(candidatas[classe], cota[classe])):
             treino.append((classe, nome, n))
 
-    # ---- relatorio --------------------------------------------------------
     print(f"instancias unicas no benchmark : {total}")
     print(f"fracao para treino             : {FRACAO:.0%} -> {alvo} instancias")
     print(f"sorteio entre                  : n >= {N_MINIMO}")
@@ -125,7 +117,6 @@ def main():
             fh.write(f"../instances/{classe}/{nome}.txt\n")
     print(f"\ngravado: {SAIDA.relative_to(RAIZ)}")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

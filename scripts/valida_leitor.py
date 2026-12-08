@@ -22,14 +22,12 @@ RAIZ = Path(__file__).resolve().parent.parent
 SAIDA_PLI = RAIZ / "pli" / "integer_linear_program" / "output"
 
 CAMPOS = [
-    # (nome exibido, coluna no CSV do leitor, coluna no CSV do PLI, tolerancia)
     ("|V|",       "NumNodes",  "|V|",       0.0),
     ("|E|",       "NumEdges",  "|E|",       0.0),
     ("densidade", "Density",   "density",   1e-9),
     ("grau max",  "MaxDegree", "maxDegree", 0.0),
     ("grau min",  "MinDegree", "minDegree", 0.0),
 ]
-
 
 def carrega_pli():
     """Devolve {nome_da_instancia: linha_do_csv_do_pli}."""
@@ -39,7 +37,6 @@ def carrega_pli():
             for linha in csv.DictReader(fh):
                 dados[linha["G"]] = linha
     return dados
-
 
 def main():
     if len(sys.argv) != 2:
@@ -91,7 +88,6 @@ def main():
 
     print("\nOK: o leitor concorda com o PLI em todos os campos comparados.")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

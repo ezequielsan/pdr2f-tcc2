@@ -1,43 +1,28 @@
 #!/usr/bin/env bash
 ###############################################################################
-# target-runner: executa UMA configuracao candidata do irace em UMA instancia.
+# target-runner: executa uma configuracao candidata do irace em uma instancia.
 #
-# O irace chama este script assim:
-#
+# Chamada pelo irace:
 #   target-runner <id-config> <id-instancia> <semente> <instancia> \
 #                 population_size 300 elite_percentage 0.15 ...
 #
-# e espera, na saida padrao, um unico numero: o CUSTO, que ele minimiza.
-# Aqui o custo e' o PESO da melhor solucao encontrada.
+# Imprime na saida padrao o custo a ser minimizado: o peso da melhor solucao
+# encontrada.
 #
-# Por que sem desempate por tempo (decisao de 06/11/2026): a 2a calibracao
-# usou custo = peso + 0,999 * t_melhor / T. Como o irace compara por RANKS,
-# qualquer diferenca de tempo vira uma posicao inteira de rank, tanto quanto
-# uma solucao melhor. Na validacao nas 86 instancias, todas as finalistas
-# tinham o MESMO peso em 67% dos blocos; nesses, so' a velocidade decidia, e a
-# finalista de melhor qualidade (rank so' pelo peso, Friedman p = 0,001) ficou
-# em ULTIMO pelo custo. Com custo = peso, as configuracoes que chegam ao mesmo
-# peso empatam de verdade (o teste de Friedman trata empates) e a escolha e'
-# feita pela qualidade da solucao. O tempo continua registrado no CSV.
-#
-# O que este script faz:
-#   1. monta um arquivo de configuracao a partir da base do braco ($IRACE_BASE),
-#      SUBSTITUINDO os parametros calibrados (a API recusa chave duplicada);
-#   2. busca o alvo da instancia em results/baseline/alvos.csv (otimo provado
-#      pelo PLI ou limite inferior das cubicas; vazio = sem alvo);
-#   3. roda o main_complete com uma thread, decodificador por permutacao e
+#   1. monta o arquivo de configuracao a partir da base do metodo
+#      ($IRACE_BASE), substituindo os parametros calibrados;
+#   2. obtem o alvo da instancia em results/baseline/alvos.csv;
+#   3. executa o main_complete com uma thread, decodificador por permutacao e
 #      busca local, ate' 120 s ou ate' atingir o alvo;
-#   4. verifica a saida (29 campos, solucao viavel, braco certo) e devolve o
-#      custo.
+#   4. confere a saida e imprime o custo.
 #
-# Qualquer falha encerra com codigo 1, o que faz o irace PARAR com mensagem,
-# em vez de calibrar em cima de execucoes quebradas.
+# Qualquer falha encerra com codigo 1, o que interrompe o irace.
 #
-# Variaveis de ambiente (o roda_irace.sh define as tres primeiras):
-#   IRACE_BASE=<arq>      configuracao-base do braco (base-mp.conf ou base-ipr.conf)
-#   IRACE_BRACO=mp|ipr    braco esperado; confere o rotulo que o main_complete deduz
+# Variaveis de ambiente (as tres primeiras sao definidas por roda_irace.sh):
+#   IRACE_BASE=<arq>      configuracao-base do metodo (base-mp.conf ou base-ipr.conf)
+#   IRACE_BRACO=mp|ipr    metodo esperado
 #   IRACE_REGISTRO=<arq>  CSV com uma linha por execucao
-#   IRACE_MAXTIME=<s>     forca outro limite de tempo (teste de fumaca: 2 s)
+#   IRACE_MAXTIME=<s>     outro limite de tempo, para testes
 ###############################################################################
 
 set -u
@@ -62,24 +47,11 @@ shift 4
 [ -f "$BASE" ]    || erro "$BASE nao encontrado"
 [ -f "$ALVOS" ]   || erro "$ALVOS nao encontrado; rode scripts/gera_alvos.py"
 
-###############################################################################
-# Caminho da instancia
-#
-# O irace pode executar este script a partir de execDir e ainda prefixar o
-# caminho com trainInstancesDir. Para nao depender disso, extraimos o trecho a
-# partir de "/instances/" e resolvemos em relacao a' raiz do repositorio.
-# A barra inicial no padrao impede casar com "geoinstances/".
-###############################################################################
-
 CAMINHO="/$INSTANCIA"
 RELATIVO="${CAMINHO##*/instances/}"
 [ "$RELATIVO" != "$CAMINHO" ] || erro "caminho de instancia inesperado: $INSTANCIA"
 ARQ_INSTANCIA="$RAIZ/instances/$RELATIVO"
 [ -f "$ARQ_INSTANCIA" ] || erro "instancia nao encontrada: $ARQ_INSTANCIA"
-
-###############################################################################
-# Configuracao candidata: os parametros chegam em pares "chave valor"
-###############################################################################
 
 declare -A PARAMS=()
 while [ $# -gt 0 ]; do
@@ -92,8 +64,6 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 CONF="$TMP/config.conf"
 
-# Repassa os pares ao awk como "chave=valor" e substitui as linhas cujas chaves
-# coincidem; as demais linhas de base.conf passam intactas.
 PARES=""
 for chave in "${!PARAMS[@]}"; do PARES+="$chave=${PARAMS[$chave]};"; done
 
@@ -116,22 +86,11 @@ awk -v pares="$PARES" '
     }
 ' "$BASE" > "$CONF" || erro "falha ao montar a configuracao"
 
-###############################################################################
-# Limite de tempo e alvo
-#
-# 120 s para todas as instancias: 20% dos 600 s da bateria final, escolhidos
-# para as duas calibracoes caberem em ~2 dias (protocolo de 05/11/2026).
-###############################################################################
-
 TEMPO="${IRACE_MAXTIME:-120}"
 
 NOME="$(basename "$RELATIVO" .txt)"
 ALVO=$(awk -F, -v i="$NOME" 'NR > 1 && $1 == i { print $4 }' "$ALVOS")
 [ -n "$ALVO" ] || ALVO=0
-
-###############################################################################
-# Execucao
-###############################################################################
 
 LINHA=$("$BINARIO" --config "$CONF" --instance "$ARQ_INSTANCIA" \
                    --decoder permutation --seed "$SEMENTE" \
@@ -155,10 +114,8 @@ case "${IRACE_BRACO:-}" in
     *)   erro "IRACE_BRACO deve ser mp ou ipr" ;;
 esac
 
-# Custo: o peso (ver o topo). T_MELHOR fica so' no registro.
 CUSTO="$PESO"
 
-# Registro de todas as execucoes, para diagnostico posterior.
 REGISTRO="${IRACE_REGISTRO:-$DIR/exec/execucoes.csv}"
 mkdir -p "$(dirname "$REGISTRO")"
 (
@@ -167,5 +124,4 @@ mkdir -p "$(dirname "$REGISTRO")"
     echo "$ID_CONFIG,$ID_INSTANCIA,$TEMPO,$CUSTO,$LINHA" >> "$REGISTRO"
 ) 9> "$REGISTRO.lock"
 
-# O irace le' apenas isto.
 echo "$CUSTO"

@@ -25,14 +25,12 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import dados    # noqa: E402
-import estilo   # noqa: E402
-
+import dados
+import estilo
 
 def placar(a, b):
     """(a menor, iguais, b menor)."""
     return int((a < b).sum()), int((a == b).sum()), int((b < a).sum())
-
 
 def main():
     e = dados.execucoes()
@@ -96,7 +94,6 @@ def main():
     ax.set_ylabel(r"$z^{*}_{\mathrm{IPR}} - z^{*}_{\mathrm{VNS}}$")
     estilo.salva(fig, ax, dados.FIGURAS / "vns_diferencas.pdf", legenda="lower left")
     print(f"\nFigura gravada em {dados.FIGURAS.relative_to(dados.RAIZ)}/vns_diferencas.pdf")
-
 
 if __name__ == "__main__":
     main()

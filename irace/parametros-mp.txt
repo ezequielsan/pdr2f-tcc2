@@ -1,17 +1,8 @@
-## parametros-mp.txt: espaco de busca do irace para o BRKGA-MP (PDR2F)
+## parametros-mp.txt: espaco de busca do irace para o BRKGA-MP.
 ##
-## Protocolo de 04/11/2026: DUAS calibracoes independentes, uma por braco,
-## no mesmo cenario (scenario.txt). Este arquivo e' o do BRKGA-MP; o outro braco
-## tem o seu em parametros-ipr.txt. Sete parametros: o BRKGA-MP nao tem IPR
-## (ipr_interval = 0 fixo em base-mp.conf).
-##
-## O "switch" (segunda coluna) e' o nome da chave no arquivo de configuracao da
-## API: o target-runner substitui essas chaves em base-mp.conf.
-##
-## Faixas da 3a calibracao (06/11/2026). Na 2a (05-06/11), a populacao do
-## BRKGA-MP ficou em 51, no limite inferior da faixa 50-2000, e total_parents
-## ficou em 8-10, perto do limite 10: por isso population_size passa a 10-2000
-## e total_parents a 2-15.
+## Sete parametros; o BRKGA-MP nao usa o IPR (ipr_interval = 0 em base-mp.conf).
+## A segunda coluna e' a chave do arquivo de configuracao, substituida pelo
+## target-runner em base-mp.conf.
 ##
 ## nome                         switch                          tipo   faixa
 
@@ -23,32 +14,11 @@ total_parents                  "total_parents "                i      (2, 15)
 bias_type                      "bias_type "                    c      (CONSTANT, LINEAR, QUADRATIC, CUBIC, EXPONENTIAL, LOGINVERSE)
 num_independent_populations    "num_independent_populations "  i      (1, 5)
 
-## --- Restricoes ------------------------------------------------------------
-## No irace 4 as restricoes ficam nesta secao. Uma expressao logica do R por
-## linha; configuracoes que a satisfazem nunca sao amostradas.
-##
-## A API exige num_elite_parents < total_parents (estrito) e que o conjunto
-## elite tenha pelo menos num_elite_parents individuos. Com as faixas acima a
-## segunda condicao nunca e' violada (elite >= 0,10 * 50 = 5), mas fica
-## registrada por seguranca.
-##
-## Terceira condicao, NAO verificada pela API: os pais nao-elite sao tomados
-## por posicao (shuffled_individuals[j + elite_size], brkga_mp_ipr.hpp), entao
-## elite + (total_parents - num_elite_parents) precisa caber na populacao;
-## caso contrario a API le fora do vetor. Com populacao a partir de 10 e ate'
-## 15 pais isso pode acontecer, por isso a restricao.
 [forbidden]
 num_elite_parents >= total_parents
 floor(elite_percentage * population_size) < num_elite_parents
 floor(elite_percentage * population_size) + total_parents - num_elite_parents > population_size
-## Quarta condicao (07/11/2026), tambem da API: com mais de uma populacao, a
-## troca de elite (exchangeElite, num_exchange_individuals = 2 em base-*.conf)
-## exige 2 < floor(population_size / (num_independent_populations - 1)). A 3a
-## calibracao parou na 1a iteracao com populacao 11 e 5 populacoes (11/4 = 2).
-## Conferida por um teste de forca bruta em 840 combinacoes nos extremos das
-## faixas: nenhuma permitida falha.
 (num_independent_populations > 1) & (floor(population_size / (num_independent_populations - 1)) <= 2)
 
-## --- Opcoes globais --------------------------------------------------------
 [global]
 digits = 4

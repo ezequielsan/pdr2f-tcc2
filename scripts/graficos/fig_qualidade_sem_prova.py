@@ -23,9 +23,8 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import dados    # noqa: E402
-import estilo   # noqa: E402
-
+import dados
+import estilo
 
 def contagens(r):
     linhas = []
@@ -51,10 +50,9 @@ def contagens(r):
             })
     return pd.DataFrame(linhas)
 
-
 def figura(r, base, arquivo, log=False, legenda="lower left"):
     fig, ax = estilo.eixos()
-    ax.lines[-1].remove()                     # troca a linha do zero pela rotulada
+    ax.lines[-1].remove()
     estilo.referencia_pli(ax)
     for m in dados.METODOS:
         rm = r[(r.Algorithm == m) & (r.Class == base)].sort_values("NumNodes")
@@ -67,7 +65,6 @@ def figura(r, base, arquivo, log=False, legenda="lower left"):
     ax.set_ylabel(r"$g^{*}$ (%)")
     estilo.salva(fig, ax, dados.FIGURAS / arquivo, legenda=legenda)
     print(f"Figura gravada em {dados.FIGURAS.relative_to(dados.RAIZ)}/{arquivo}")
-
 
 def main():
     e = dados.execucoes()
@@ -89,7 +86,6 @@ def main():
     print()
     figura(r, "random_cubic", "sem_prova_cubicas.pdf")
     figura(r, "harwell-boeing", "sem_prova_hb.pdf", log=True, legenda="upper left")
-
 
 if __name__ == "__main__":
     main()

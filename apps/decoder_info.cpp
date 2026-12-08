@@ -1,18 +1,13 @@
 /*******************************************************************************
- * decoder_info.cpp: compara os decodificadores com cromossomos ALEATORIOS.
+ * decoder_info.cpp: compara os decodificadores com cromossomos aleatorios,
+ * sem evolucao.
  *
  * Para cada instancia e cada semente, gera um cromossomo uniforme em [0,1] e
- * decodifica das quatro formas, imprimindo o melhor peso de cada uma:
- *
- *   threshold        quartis mais reparo de Torres (o decodificador do TCC 1)
- *   threshold_red    o mesmo, mais a busca local de reducao
- *   perm             permutacao
- *   perm_red         permutacao mais reducao
- *
- * Isto NAO e' o BRKGA: nao ha evolucao nenhuma, apenas cromossomos sorteados.
- * Serve para isolar o efeito do decodificador do efeito da meta-heuristica, o
- * que responde a pergunta central do trabalho -- quanto do ganho vem do
- * decodificador e quanto vem dos multiplos pais e da religacao de caminhos.
+ * imprime o peso obtido por cada variante:
+ *   threshold      limiares e reparo de Torres (2026)
+ *   threshold_red  limiares, reparo e busca local de reducao
+ *   perm           permutacao
+ *   perm_red       permutacao e busca local de reducao
  *
  * Uso:
  *   ./decoder_info [--seeds <n>] <instancia> [<instancia> ...]
@@ -49,7 +44,7 @@ void update(Stats& s, const PDR2F_Instance& instance,
     if(!is_feasible(instance, solution.labels)) ++s.infeasible;
 }
 
-} // namespace
+}
 
 int main(int argc, char* argv[]) {
     unsigned seeds = 10;

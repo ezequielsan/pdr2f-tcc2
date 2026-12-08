@@ -19,9 +19,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import dados    # noqa: E402
-import estilo   # noqa: E402
-
+import dados
+import estilo
 
 def resumo(r, e, grupos, coluna):
     linhas = []
@@ -42,7 +41,6 @@ def resumo(r, e, grupos, coluna):
                 "gbar_max(%)": round(ri.g_mean.max(), 2),
             })
     return linhas
-
 
 def main():
     import pandas as pd
@@ -68,14 +66,12 @@ def main():
         print(t[["Instance", "Class", "NumNodes", "z_pli", "z_best", "z_mean", "s", "g_mean"]]
               .round(2).to_string(index=False))
 
-    # Figura: as instancias em que algum metodo nunca atinge o otimo, com
-    # quantas unidades o melhor valor de cada metodo fica acima do otimo.
     import numpy as np
     dados.FIGURAS.mkdir(parents=True, exist_ok=True)
     falhas = sorted(r[r.s == 0].Instance.unique(),
                     key=lambda i: (int(r[r.Instance == i].NumNodes.iloc[0]), i))
     n_de = r.drop_duplicates("Instance").set_index("Instance").NumNodes
-    y = np.arange(len(falhas))[::-1]          # primeira instancia no topo
+    y = np.arange(len(falhas))[::-1]
     altura = 0.38
     fig, ax = estilo.plt.subplots(figsize=(estilo.LARGURA, 0.32 * len(falhas) + 1.1))
     ax.grid(True, axis="x", color=estilo.GRADE, linewidth=0.8)

@@ -1,5 +1,5 @@
 ###############################################################################
-# Makefile do projeto PDR2F (TCC 2).
+# Makefile do projeto PDR2F.
 #
 # Alvos:
 #   make                 compila tudo o que ja' existe
@@ -19,7 +19,6 @@
 
 OPT = opt
 
-# Reprodutibilidade: o resultado depende apenas da semente.
 USER_FLAGS += -DMATING_SEED_ONLY
 
 API_DIR = external/brkga_mp_ipr_cpp
@@ -29,7 +28,6 @@ INCLUDES = \
 	-I$(API_DIR) \
 	-I$(API_DIR)/brkga_mp_ipr
 
-# Fontes compartilhadas por todos os programas.
 OBJS = \
 	src/pdr2f/pdr2f_instance.o \
 	src/pdr2f/pdr2f_feasibility.o \
@@ -38,7 +36,6 @@ OBJS = \
 	src/decoders/pdr2f_threshold_decoder.o \
 	src/heuristics/greedy_pdr2f.o
 
-# Objetos dos programas principais, um por executavel.
 APP_OBJS = \
 	apps/instance_info.o \
 	apps/greedy_info.o \
@@ -48,8 +45,6 @@ APP_OBJS = \
 	apps/main_minimal.o \
 	apps/main_complete.o
 
-# Instancias pequenas usadas nos testes: o teste de equivalencia com a forca
-# bruta e' O(n^2) por rotulacao, entao roda em grafos pequenos.
 TEST_INSTANCES = \
 	instances/random/10_1.txt instances/random/10_2.txt \
 	instances/random/15_1.txt instances/random/15_2.txt \
@@ -61,10 +56,6 @@ CXX = g++
 
 USER_FLAGS += -std=c++20
 
-# -MMD -MP: o compilador gera os arquivos .d com as dependencias de cabecalho,
-# para que editar um .hpp recompile quem o inclui. Sem isso, mudar um
-# cabecalho nao dispara recompilacao e o binario fica inconsistente em
-# silencio.
 USER_FLAGS += -MMD -MP
 
 ifneq ($(OPT), opt)
@@ -92,7 +83,7 @@ CXXFLAGS = $(USER_FLAGS)
 all: instance_info greedy_info decoder_info test_pdr2f test_decoders \
      main_minimal main_complete
 
-# Nenhum destes usa a API BRKGA-MP-IPR ainda.
+# Programas que nao usam a API BRKGA-MP-IPR.
 instance_info: $(OBJS) apps/instance_info.o
 	@echo "--> Ligando $@..."
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $^ -o $@
@@ -113,9 +104,7 @@ test_decoders: $(OBJS) apps/test_decoders.o
 	@echo "--> Ligando $@..."
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $^ -o $@
 
-# Os dois unicos alvos que dependem da API BRKGA-MP-IPR. O check-api entra
-# como pre-requisito ORDER-ONLY (depois do |): sendo .PHONY, se fosse
-# pre-requisito normal forcaria o religamento em todo make.
+# Programas que usam a API BRKGA-MP-IPR.
 main_minimal: $(OBJS) apps/main_minimal.o | check-api
 	@echo "--> Ligando $@..."
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $(OBJS) apps/main_minimal.o -o $@
@@ -124,7 +113,7 @@ main_complete: $(OBJS) apps/main_complete.o | check-api
 	@echo "--> Ligando $@..."
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $(OBJS) apps/main_complete.o -o $@
 
-# Bateria completa: formato das instancias, leitor, verificador, guloso.
+# Testes: formato das instancias, leitor, verificador e guloso.
 test: all
 	@./scripts/teste_leitor.sh
 	@echo ""

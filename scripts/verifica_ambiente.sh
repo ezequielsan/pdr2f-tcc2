@@ -28,9 +28,7 @@ echo "=============================================================="
 echo " Verificacao de ambiente -- PDR2F / TCC 2"
 echo "=============================================================="
 
-###############################################################################
 titulo "Ferramentas obrigatorias"
-###############################################################################
 
 if command -v g++ > /dev/null; then
     versao=$(g++ -dumpfullversion -dumpversion 2>/dev/null)
@@ -62,9 +60,7 @@ for cmd in make git python3; do
     fi
 done
 
-###############################################################################
 titulo "Compilacao de verdade: C++20, OpenMP e chrono"
-###############################################################################
 
 cat > "$TMP/probe.cpp" <<'EOF'
 #include <omp.h>
@@ -109,9 +105,7 @@ if command -v g++ > /dev/null; then
     fi
 fi
 
-###############################################################################
 titulo "API BRKGA-MP-IPR"
-###############################################################################
 
 API="$RAIZ/external/brkga_mp_ipr_cpp"
 if [ -f "$API/brkga_mp_ipr/brkga_mp_ipr.hpp" ]; then
@@ -123,9 +117,7 @@ else
     falta "    https://github.com/ceandrade/brkga_mp_ipr_cpp external/brkga_mp_ipr_cpp"
 fi
 
-###############################################################################
 titulo "Instancias e referencias"
-###############################################################################
 
 n_inst=$(find "$RAIZ/instances" -name '*.txt' 2>/dev/null | wc -l)
 n_pli=$(find "$RAIZ/pli/integer_linear_program/output" -name '*.csv' 2>/dev/null | wc -l)
@@ -135,9 +127,7 @@ n_pli=$(find "$RAIZ/pli/integer_linear_program/output" -name '*.csv' 2>/dev/null
 [ "$n_pli" -eq 377 ] && ok "377 CSVs de resultado do PLI" \
     || aviso "pli/.../output tem $n_pli CSVs (o esperado e' 377)"
 
-###############################################################################
 titulo "Opcional: PLI (Julia) e calibracao (R + irace)"
-###############################################################################
 
 if command -v julia > /dev/null; then
     ok "julia $(julia --version | grep -oE '[0-9]+(\.[0-9]+)+')"
@@ -159,9 +149,7 @@ else
     aviso "  ->  sudo apt install r-base"
 fi
 
-###############################################################################
 titulo "Maquina e local do repositorio"
-###############################################################################
 
 nucleos=$(nproc 2>/dev/null || echo "?")
 ok "nucleos disponiveis: $nucleos"
@@ -171,8 +159,6 @@ if [ "$nucleos" != "?" ] && [ "$nucleos" -lt 4 ]; then
     aviso "com menos de 4 nucleos as baterias de experimento vao demorar bastante"
 fi
 
-
-###############################################################################
 echo ""
 echo "=============================================================="
 if [ "$faltando" -eq 0 ]; then

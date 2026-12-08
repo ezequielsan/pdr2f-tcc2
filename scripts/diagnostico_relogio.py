@@ -17,12 +17,10 @@ import multiprocessing as mp
 import sys
 import time
 
-
 def ocupado(fim):
     x = 0
     while time.monotonic() < fim:
         x += 1
-
 
 def main():
     duracao = float(sys.argv[1]) if len(sys.argv) > 1 else 60.0
@@ -56,7 +54,6 @@ def main():
     print(f"PAUSAS (processo sem CPU > 0,5 s): {len(pausas)}  (instante s, duracao s)")
     for p in pausas[:10]:
         print("   ", p)
-
 
 if __name__ == "__main__":
     main()

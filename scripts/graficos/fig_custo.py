@@ -27,15 +27,13 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import dados    # noqa: E402
-import estilo   # noqa: E402
+import dados
+import estilo
 
 MP, IPR = dados.METODOS
 
-
 def q(s, p):
     return round(float(s.quantile(p)), 2) if len(s) else float("nan")
-
 
 def main():
     e = dados.execucoes()
@@ -110,7 +108,6 @@ def main():
               f" | execucoes em que o IPR melhorou a melhor solucao {int((x.IPRBestImprovements > 0).sum())}"
               f" | total dessas melhorias {int(x.IPRBestImprovements.sum())}")
 
-    # Figura 1: tempo mediano ate o otimo, por instancia
     dados.FIGURAS.mkdir(parents=True, exist_ok=True)
     fig, ax = estilo.eixos()
     ax.lines[-1].remove()
@@ -124,7 +121,6 @@ def main():
     ax.set_ylabel(r"$t_{tot}$ mediano até o ótimo (s, escala log.)")
     estilo.salva(fig, ax, dados.FIGURAS / "custo_tempo_otimo.pdf", legenda="upper left")
 
-    # Figura 2: instante mediano da ultima melhora nas instancias sem prova
     fig, ax = estilo.eixos()
     ax.lines[-1].remove()
     ax.axhline(600, color=estilo.REFERENCIA, linewidth=1, linestyle="--", zorder=1,
@@ -139,7 +135,6 @@ def main():
     ax.set_ylabel(r"$t_{mel}$ mediano (s)")
     estilo.salva(fig, ax, dados.FIGURAS / "custo_tmel_sem_prova.pdf", legenda="center left")
     print("\nFiguras gravadas em results/figuras/: custo_tempo_otimo.pdf e custo_tmel_sem_prova.pdf")
-
 
 if __name__ == "__main__":
     main()

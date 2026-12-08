@@ -16,10 +16,6 @@ PDR2F_Solution decode_permutation(const PDR2F_Instance& instance,
     if(keys.size() != n)
         throw std::runtime_error("o cromossomo deve ter num_nodes chaves");
 
-    // A chave define a ordem. O indice do vertice entra como segundo criterio
-    // para que chaves iguais produzam sempre a mesma ordem: o decodificador
-    // precisa ser deterministico, ou o mesmo individuo teria fitness
-    // diferente em geracoes diferentes.
     std::vector<std::pair<double, unsigned>> order(n);
     for(unsigned v = 0; v < n; ++v) order[v] = {keys[v], v};
     std::sort(order.begin(), order.end());
@@ -31,7 +27,6 @@ PDR2F_Solution decode_permutation(const PDR2F_Instance& instance,
         (void) key;
         if(covered[v]) continue;
 
-        // ganho = |N[v] \ coberto|, contando v, que esta' descoberto.
         unsigned gain = 1;
         for(const unsigned u : instance.adj[v])
             if(!covered[u]) ++gain;

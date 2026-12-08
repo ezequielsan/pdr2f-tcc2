@@ -1,44 +1,21 @@
-## scenario.txt: cenario do irace para o PDR2F, COMUM aos dois bracos.
-##
-## Protocolo de 05/11/2026: duas calibracoes independentes (BRKGA-MP e
-## BRKGA-MP-IPR) no MESMO cenario; so' muda o arquivo de parametros e a
-## configuracao-base, que o roda_irace.sh escolhe por braco. Execute sempre
-## pelo roda_irace.sh, a partir deste diretorio.
+## scenario.txt: cenario do irace, comum as calibracoes do BRKGA-MP e do
+## BRKGA-MP-IPR. Deve ser executado por roda_irace.sh, a partir deste diretorio.
 
 targetRunner       = "./target-runner"
 
-## Padrao para o --check; o roda_irace.sh passa o arquivo de cada braco.
 parameterFile      = "./parametros-ipr.txt"
 
-## As 86 instancias de treino (30% da base, sorteio estratificado entre
-## n >= 30, semente 20261102). Saem da bateria final. Geradas por
-## scripts/sorteia_treino.py.
 trainInstancesDir  = ""
 trainInstancesFile = "./treino.txt"
 
-## Padrao; o roda_irace.sh usa exec-mp/ e exec-ipr/.
 execDir            = "./exec"
 
-## Orcamento por calibracao: 8000 execucoes de ate' 120 s (parada no alvo).
-## Na 2a calibracao a media foi ~9,5 s de relogio por execucao com 6
-## processos: ~21 h por braco, ~42 h os dois. Pior caso (todas ate' 120 s):
-## ~49 h por braco.
 maxExperiments     = 8000
 
-## elitistLimit = 0: SEM limite de testes seguidos que nao eliminam nenhuma
-## configuracao. Com o padrao (2), a corrida terminava cedo quando as
-## configuracoes eram parecidas, e a 2a calibracao usou so' 16 e 20 das 86
-## instancias. Simulacao com avaliador sintetico
-## (simulacao/simula_cobertura.sh): com 0, a vencedora e' avaliada nas 86.
 elitistLimit       = 0
 
-## 6 processos: o notebook (i5-1345U, 10 nucleos fisicos) fica com folga para
-## o uso normal durante a calibracao.
 parallel           = 6
 
-## O BRKGA e' estocastico: cada configuracao precisa ser avaliada em varias
-## instancias e sementes.
 deterministic      = 0
 
-## A mesma semente nas duas calibracoes.
 seed               = 20261102
